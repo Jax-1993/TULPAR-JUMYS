@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b24">
+<title>TULPAR JUMYS — Жұмыс тап!</title>
+<meta name="description" content="Қазақстан бойынша сағаттық, келісімді, көтерме және маусымдық жұмыс іздеу және жариялау платформасы.">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#17251f}
+header{background:#102b24;color:white;padding:17px 5%}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:25px;font-weight:900;letter-spacing:.5px}
+.logo span{color:#e9b84c}
+.nav button{border:1px solid #e9b84c;background:transparent;color:white;padding:11px 17px;border-radius:9px;font-weight:bold}
+.hero{background:linear-gradient(125deg,#102b24,#205c43);color:white;padding:55px 5% 45px}
+.hero-inner{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+.hero p{color:#d6e5dc;font-size:17px;line-height:1.5}
+.search{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;margin-top:28px;background:white;padding:12px;border-radius:14px}
+input,select{width:100%;padding:14px;border:1px solid #dce3de;border-radius:9px;font-size:15px;background:white;color:#17251f}
+button{cursor:pointer}
+.search button,.primary{background:#e9b84c;color:#18261d;border:0;padding:14px 22px;border-radius:9px;font-weight:bold;font-size:15px}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.section-title{font-size:23px;margin:0 0 18px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.category{background:white;border:1px solid #e4eae5;border-radius:13px;padding:19px 12px;text-align:center;cursor:pointer;transition:.2s}
+.category:hover,.category.active{border-color:#26764f;background:#edf7f0}
+.category .emoji{font-size:30px}
+.category h3{font-size:16px;margin:10px 0 5px}
+.category p{font-size:12px;color:#718078;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}
+.actions button{padding:14px 19px;border-radius:10px;font-weight:bold;font-size:15px}
+.outline{background:white;border:1px solid #1e6746;color:#1e6746}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.job{background:white;border:1px solid #e2e8e3;border-radius:13px;padding:19px}
+.job h3{margin:0 0 10px;font-size:18px}
+.tag{display:inline-block;background:#eaf4ed;color:#226543;padding:6px 9px;border-radius:6px;font-size:12px;font-weight:bold}
+.salary{font-size:20px;font-weight:800;color:#17613e;margin:14px 0 7px}
+.info{color:#6d7a72;font-size:13px;line-height:1.7}
+.contact{margin-top:13px;background:#17613e;color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold}
+.empty{display:none;padding:25px;background:white;border-radius:12px;text-align:center;color:#68756d}
+footer{margin-top:45px;background:#102b24;color:#d4e2d9;padding:30px 5%;text-align:center;line-height:1.8}
+footer strong{color:#e9b84c}
+@media(max-width:750px){
+.search{grid-template-columns:1fr 1fr}
+.search button{grid-column:span 2}
+.categories{grid-template-columns:repeat(2,1fr)}
+.jobs{grid-template-columns:1fr}
+.hero{padding-top:40px}
+}
+@media(max-width:420px){
+.search{grid-template-columns:1fr}
+.search button{grid-column:auto}
+.nav button{padding:9px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="nav">
+  <div class="logo">TULPAR <span>JUMYS</span></div>
+  <button onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Жұмыстарды көру</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <h1>Жұмыс керек пе?</h1>
+  <p>Сағаттық, келісімді, көтерме және маусымдық жұмыс тап.<br>Қазақстанның кез келген өңірінен!</p>
+
+  <div class="search">
+   <input id="keyword" placeholder="Қандай жұмыс іздейсіз?">
+   <select id="city">
+    <option value="">Барлық қалалар</option>
+    <option>Алматы</option><option>Астана</option>
+    <option>Шымкент</option><option>Талдықорған</option>
+    <option>Өскемен</option><option>Семей</option>
+    <option>Үржар</option><option>Қарағанды</option>
+   </select>
+   <select id="kind">
+    <option value="">Барлық жұмыс түрі</option>
+    <option value="sağat">Сағаттық жұмыс</option>
+    <option value="kelisim">Келісімді жұмыс</option>
+    <option value="koterme">Көтерме жұмыс</option>
+    <option value="mausym">Маусымдық жұмыс</option>
+   </select>
+   <button onclick="searchJobs()">Іздеу</button>
+  </div>
+ </div>
+</section>
+
+<main>
+ <h2 class="section-title">Жұмыс бағыттары</h2>
+ <div class="categories">
+  <div class="category" onclick="choose('sağat',this)">
+   <div class="emoji">⏱️</div>
+   <h3>TULPAR SAĞAT</h3>
+   <p>Сағаттық жұмыс</p>
+  </div>
+  <div class="category" onclick="choose('kelisim',this)">
+   <div class="emoji">🤝</div>
+   <h3>TULPAR KELISIM</h3>
+   <p>Келісімді жұмыс</p>
+  </div>
+  <div class="category" onclick="choose('koterme',this)">
+   <div class="emoji">📦</div>
+   <h3>TULPAR KÖTERME</h3>
+   <p>Көтерме жұмыс</p>
+  </div>
+  <div class="category" onclick="choose('mausym',this)">
+   <div class="emoji">🌾</div>
+   <h3>TULPAR MAUSYM</h3>
+   <p>Маусымдық жұмыс</p>
+  </div>
+ </div>
+
+ <div class="actions">
+  <button class="primary" onclick="alert('Жұмыс жариялау жүйесін келесі кезеңде қосамыз.')">＋ Жұмыс жариялау</button>
+  <button class="outline" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Жұмыс іздеу</button>
+ </div>
+
+ <section id="jobs">
+  <h2 class="section-title">Жұмыс жарнамалары</h2>
+  <div class="jobs" id="jobList">
+   <article class="job" data-kind="koterme" data-city="Алматы">
+    <span class="tag">TULPAR KÖTERME</span>
+    <h3>Қоймаға жүк түсірушілер керек</h3>
+    <div class="salary">15 000 ₸ / күн</div>
+    <div class="info">📍 Алматы<br>👥 3 адам керек<br>🕒 Бір күндік жұмыс</div>
+    <button class="contact" onclick="alert('Бұл демонстрациялық жарнама. Байланыс деректері кейін қосылады.')">Байланысу</button>
+   </article>
+
+   <article class="job" data-kind="sağat" data-city="Астана">
+    <span class="tag">TULPAR SAĞAT</span>
+    <h3>Іс-шараға көмекші керек</h3>
+    <div class="salary">2 000 ₸ / сағат</div>
+    <div class="info">📍 Астана<br>👥 2 адам керек<br>🕒 5 сағат</div>
+    <button class="contact" onclick="alert('Бұл демонстрациялық жарнама. Байланыс деректері кейін қосылады.')">Байланысу</button>
+   </article>
+
+   <article class="job" data-kind="kelisim" data-city="Семей">
+    <span class="tag">TULPAR KELISIM</span>
+    <h3>Үйдің ішін сырлау жұмысы</h3>
+    <div class="salary">50 000 ₸ / келісім бойынша</div>
+    <div class="info">📍 Семей<br>👥 1 шебер керек<br>🕒 Жұмыс аяқталғанша</div>
+    <button class="contact" onclick="alert('Бұл демонстрациялық жарнама. Байланыс деректері кейін қосылады.')">Байланысу</button>
+   </article>
+
+   <article class="job" data-kind="mausym" data-city="Үржар">
+    <span class="tag">TULPAR MAUSYM</span>
+    <h3>Бақшада өнім жинауға адам керек</h3>
+    <div class="salary">12 000 ₸ / күн</div>
+    <div class="info">📍 Үржар<br>👥 5 адам керек<br>🕒 Маусымдық жұмыс</div>
+    <button class="contact" onclick="alert('Бұл демонстрациялық жарнама. Байланыс деректері кейін қосылады.')">Байланысу</button>
+   </article>
+  </div>
+  <div class="empty" id="empty">Бұл іздеу бойынша әзірге жұмыс табылмады.</div>
+ </section>
+</main>
+
+<footer>
+ <div class="logo">TULPAR <strong>JUMYS</strong></div>
+ Қазақстан бойынша жұмыс іздеу және жұмыс жариялау платформасы.<br>
+ © 2026 TULPAR JUMYS
+</footer>
+
+<script>
+function searchJobs(){
+ const keyword=document.getElementById('keyword').value.toLowerCase();
+ const city=document.getElementById('city').value;
+ const kind=document.getElementById('kind').value;
+ filterJobs(keyword,city,kind);
+}
+function choose(kind,element){
+ document.querySelectorAll('.category').forEach(c=>c.classList.remove('active'));
+ element.classList.add('active');
+ document.getElementById('kind').value=kind;
+ filterJobs('', '', kind);
+ document.getElementById('jobs').scrollIntoView({behavior:'smooth'});
+}
+function filterJobs(keyword,city,kind){
+ let count=0;
+ document.querySelectorAll('.job').forEach(job=>{
+  const matchesText=job.innerText.toLowerCase().includes(keyword);
+  const matchesCity=!city||job.dataset.city===city;
+  const matchesKind=!kind||job.dataset.kind===kind;
+  const show=matchesText&&matchesCity&&matchesKind;
+  job.style.display=show?'block':'none';
+  if(show)count++;
+ });
+ document.getElementById('empty').style.display=count?'none':'block';
+}
+</script>
+</body>
+</html>
