@@ -1,0 +1,9 @@
+{
+  "name": "tulpar-jumys",
+  "version": "1.0.0",
+  "description": "Қазақстан бойынша жұмыс іздеу және жариялау платформасы",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}
