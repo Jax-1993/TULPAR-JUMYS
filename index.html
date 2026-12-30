@@ -72,13 +72,17 @@ main{max-width:1100px;margin:35px auto;padding:0 18px}
 
 .jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 .job{background:white;border:1px solid #e2e8e3;border-radius:13px;padding:19px;position:relative}
-.job h3{margin:0 0 10px;font-size:18px}
+.job h3{margin:0 0 10px;font-size:18px;padding-right:36px}
 .tag{display:inline-block;background:#eaf4ed;color:#226543;padding:6px 9px;border-radius:6px;font-size:12px;font-weight:bold}
 .salary{font-size:20px;font-weight:800;color:#17613e;margin:14px 0 7px}
 .info{color:#6d7a72;font-size:13px;line-height:1.7}
-.contact{margin-top:13px;background:#17613e;color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold}
+.job-desc{color:#4a5a52;font-size:14px;line-height:1.5;margin:8px 0 4px}
+.contact{margin-top:13px;background:#17613e;color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold;margin-right:8px}
 .contact:hover{background:#12522f}
+.whatsapp{background:#25D366}
+.whatsapp:hover{background:#1ebe5b}
 .empty{display:none;padding:25px;background:white;border-radius:12px;text-align:center;color:#68756d}
+.loading{padding:25px;text-align:center;color:#68756d}
 
 .fav{position:absolute;top:15px;right:15px;background:transparent;border:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#a0aca4;cursor:pointer;transition:.2s}
 .fav:hover{background:#f5f7f5;color:#e05a6a}
@@ -94,25 +98,26 @@ footer strong{color:#e9b84c}
 .bottom-nav button .plus{background:#e9b84c;color:#102b24;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;margin-top:-18px;box-shadow:0 3px 10px rgba(233,184,76,.5)}
 .bottom-nav button .plus-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}
 
-/* ===== AUTH MODAL ===== */
+/* ===== MODALS ===== */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.open{display:flex}
-.modal{background:white;border-radius:16px;padding:24px;width:100%;max-width:400px;box-shadow:0 10px 40px rgba(0,0,0,.3);position:relative;max-height:90vh;overflow-y:auto}
+.modal{background:white;border-radius:16px;padding:24px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.3);position:relative;max-height:90vh;overflow-y:auto}
 .modal h2{margin:0 0 6px;color:#102b24;font-size:22px}
 .modal p.sub{color:#718078;font-size:14px;margin:0 0 18px}
 .modal-close{position:absolute;top:12px;right:12px;background:transparent;border:0;font-size:24px;cursor:pointer;color:#17251f;width:36px;height:36px;border-radius:50%}
 .modal-close:hover{background:#f5f7f5}
 .modal label{display:block;font-size:13px;color:#4a5a52;font-weight:600;margin:12px 0 5px}
-.modal input,.modal select{width:100%;padding:13px;border:1px solid #dce3de;border-radius:9px;font-size:15px;background:white;color:#17251f}
-.modal input:focus,.modal select:focus{outline:none;border-color:#17613e}
+.modal input,.modal select,.modal textarea{width:100%;padding:13px;border:1px solid #dce3de;border-radius:9px;font-size:15px;background:white;color:#17251f;font-family:inherit}
+.modal textarea{resize:vertical;min-height:70px}
+.modal input:focus,.modal select:focus,.modal textarea:focus{outline:none;border-color:#17613e}
 .modal .btn-primary{width:100%;margin-top:18px;background:#17613e;color:white;border:0;padding:15px;border-radius:10px;font-weight:bold;font-size:16px}
 .modal .btn-primary:hover{background:#12522f}
 .modal .btn-primary:disabled{opacity:.6;cursor:not-allowed}
 .modal .error{color:#d33;font-size:13px;margin-top:10px;display:none}
 .modal .error.show{display:block}
 .modal .hint{color:#718078;font-size:12px;margin-top:8px}
+.modal .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-/* ===== PROFILE ===== */
 .profile-box{background:white;border-radius:16px;padding:24px;max-width:400px;width:100%;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .profile-avatar{width:70px;height:70px;border-radius:50%;background:#17613e;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;margin:0 auto 12px}
 .profile-name{text-align:center;font-size:20px;font-weight:bold;margin:0 0 4px;color:#102b24}
@@ -247,59 +252,7 @@ footer strong{color:#e9b84c}
  <section id="jobs">
   <h2 class="section-title" data-i18n="jobAds">Жұмыс жарнамалары</h2>
   <div class="jobs" id="jobList">
-
-   <article class="job" data-kind="koterme" data-city="Алматы">
-    <button class="fav" onclick="toggleFav(this)">♡</button>
-    <span class="tag">TULPAR KÖTERME</span>
-    <h3 data-i18n="job1Title">Қоймаға жүк түсірушілер керек</h3>
-    <div class="salary">15 000 ₸ / <span data-i18n="perDay">күн</span></div>
-    <div class="info">
-     📍 Алматы<br>
-     👥 <span data-i18n="workersNeed3">3 адам керек</span><br>
-     🕒 <span data-i18n="oneDayJob">Бір күндік жұмыс</span>
-    </div>
-    <button class="contact" data-i18n="contactBtn" onclick="contactJob()">Байланысу</button>
-   </article>
-
-   <article class="job" data-kind="sağat" data-city="Астана">
-    <button class="fav" onclick="toggleFav(this)">♡</button>
-    <span class="tag">TULPAR SAĞAT</span>
-    <h3 data-i18n="job2Title">Іс-шараға көмекші керек</h3>
-    <div class="salary">2 000 ₸ / <span data-i18n="perHour">сағат</span></div>
-    <div class="info">
-     📍 Астана<br>
-     👥 <span data-i18n="workersNeed2">2 адам керек</span><br>
-     🕒 <span data-i18n="fiveHours">5 сағат</span>
-    </div>
-    <button class="contact" data-i18n="contactBtn" onclick="contactJob()">Байланысу</button>
-   </article>
-
-   <article class="job" data-kind="kelisim" data-city="Семей">
-    <button class="fav" onclick="toggleFav(this)">♡</button>
-    <span class="tag">TULPAR KELISIM</span>
-    <h3 data-i18n="job3Title">Үйдің ішін сырлау жұмысы</h3>
-    <div class="salary">50 000 ₸ / <span data-i18n="byAgreement">келісім бойынша</span></div>
-    <div class="info">
-     📍 Семей<br>
-     👥 <span data-i18n="workersNeed1">1 шебер керек</span><br>
-     🕒 <span data-i18n="untilDone">Жұмыс аяқталғанша</span>
-    </div>
-    <button class="contact" data-i18n="contactBtn" onclick="contactJob()">Байланысу</button>
-   </article>
-
-   <article class="job" data-kind="mausym" data-city="Үржар">
-    <button class="fav" onclick="toggleFav(this)">♡</button>
-    <span class="tag">TULPAR MAUSYM</span>
-    <h3 data-i18n="job4Title">Бақшада өнім жинауға адам керек</h3>
-    <div class="salary">12 000 ₸ / <span data-i18n="perDay">күн</span></div>
-    <div class="info">
-     📍 Үржар<br>
-     👥 <span data-i18n="workersNeed5">5 адам керек</span><br>
-     🕒 <span data-i18n="seasonalJob">Маусымдық жұмыс</span>
-    </div>
-    <button class="contact" data-i18n="contactBtn" onclick="contactJob()">Байланысу</button>
-   </article>
-
+   <div class="loading" data-i18n="loadingJobs">Жүктелуде...</div>
   </div>
   <div class="empty" id="empty" data-i18n="emptyResult">Бұл іздеу бойынша әзірге жұмыс табылмады.</div>
  </section>
@@ -401,6 +354,61 @@ footer strong{color:#e9b84c}
  </div>
 </div>
 
+<!-- ===== ADD JOB MODAL ===== -->
+<div class="modal-overlay" id="jobModal">
+ <div class="modal">
+  <button class="modal-close" onclick="closeJobModal()">×</button>
+  <h2 data-i18n="addJobTitle">Жұмыс жариялау</h2>
+  <p class="sub" data-i18n="addJobSub">Жарнамаңызды толтырыңыз</p>
+
+  <label data-i18n="jobTitleLabel">Жұмыс атауы *</label>
+  <input id="jobTitle" type="text" placeholder="Мысалы: Қоймаға жүк түсірушілер">
+
+  <label data-i18n="jobKindLabel">Жұмыс түрі *</label>
+  <select id="jobKind">
+   <option value="" data-i18n="jobKindSelect">Таңдаңыз...</option>
+   <option value="sağat" data-i18n="kindSagat">Сағаттық жұмыс</option>
+   <option value="kelisim" data-i18n="kindKelisim">Келісімді жұмыс</option>
+   <option value="koterme" data-i18n="kindKoterme">Көтерме жұмыс</option>
+   <option value="mausym" data-i18n="kindMausym">Маусымдық жұмыс</option>
+  </select>
+
+  <label data-i18n="jobCityLabel">Қала *</label>
+  <select id="jobCity">
+   <option value="" data-i18n="jobCitySelect">Таңдаңыз...</option>
+   <option>Алматы</option><option>Астана</option><option>Шымкент</option>
+   <option>Талдықорған</option><option>Өскемен</option><option>Семей</option>
+   <option>Үржар</option><option>Қарағанды</option>
+  </select>
+
+  <div class="row-2">
+   <div>
+    <label data-i18n="jobSalaryLabel">Жалақы *</label>
+    <input id="jobSalary" type="text" placeholder="15 000 ₸ / күн">
+   </div>
+   <div>
+    <label data-i18n="jobWorkersLabel">Адам саны *</label>
+    <input id="jobWorkers" type="number" min="1" value="1">
+   </div>
+  </div>
+
+  <label data-i18n="jobPhoneLabel">Байланыс телефоны *</label>
+  <input id="jobPhone" type="tel" placeholder="+7 701 123 45 67">
+
+  <label data-i18n="jobWhatsappLabel">WhatsApp (міндетті емес)</label>
+  <input id="jobWhatsapp" type="tel" placeholder="Бос қалдырсаңыз — телефонмен бірдей">
+
+  <label data-i18n="jobDescLabel">Сипаттама (міндетті емес)</label>
+  <textarea id="jobDesc" placeholder="Жұмыс туралы толығырақ..."></textarea>
+
+  <button class="btn-primary" id="jobBtn" onclick="submitJob()">
+   <span data-i18n="publishBtn">Жариялау</span>
+  </button>
+
+  <div class="error" id="jobError"></div>
+ </div>
+</div>
+
 <script>
 const TRANSLATIONS = {
  kk: {
@@ -417,28 +425,19 @@ const TRANSLATIONS = {
   searchHint: 'Мысалы: «қойма», «құрылыс», «бақша» деп жазып іздеңіз',
   directions: 'Жұмыс бағыттары', addJob: '＋ Жұмыс жариялау', searchJobs: 'Жұмыс іздеу',
   jobAds: 'Жұмыс жарнамалары',
-  job1Title: 'Қоймаға жүк түсірушілер керек', job2Title: 'Іс-шараға көмекші керек',
-  job3Title: 'Үйдің ішін сырлау жұмысы', job4Title: 'Бақшада өнім жинауға адам керек',
   perDay: 'күн', perHour: 'сағат', byAgreement: 'келісім бойынша',
-  workersNeed1: '1 шебер керек', workersNeed2: '2 адам керек',
-  workersNeed3: '3 адам керек', workersNeed5: '5 адам керек',
-  oneDayJob: 'Бір күндік жұмыс', fiveHours: '5 сағат',
-  untilDone: 'Жұмыс аяқталғанша', seasonalJob: 'Маусымдық жұмыс',
-  contactBtn: 'Байланысу',
+  workersNeed: 'адам керек', workersNeed1: '1 адам керек',
+  contactBtn: 'Байланысу', whatsappBtn: 'WhatsApp',
   emptyResult: 'Бұл іздеу бойынша әзірге жұмыс табылмады.',
+  loadingJobs: 'Жүктелуде...',
   footerDesc: 'Қазақстан бойынша жұмыс іздеу және жұмыс жариялау платформасы.',
   navHome: 'Басты бет', navFavorites: 'Таңдаулы', navAdd: 'Қосу', navChat: 'Чат', navProfile: 'Профиль',
-  msgRegister: 'Тіркелу терезесі ашылады',
   msgProfile: 'Профиль беті келесі кезеңде қосылады.',
   msgFavorites: 'Таңдаулылар беті келесі кезеңде қосылады.',
   msgMyjobs: 'Менің жарнамаларым келесі кезеңде қосылады.',
-  msgLogin: 'Кіру жүйесі келесі кезеңде қосылады.',
   msgHelp: 'Көмек беті келесі кезеңде қосылады.',
   msgContact: 'Байланыс беті келесі кезеңде қосылады.',
-  msgAddJob: 'Жұмыс жариялау формасы келесі кезеңде қосылады.',
   msgChat: 'Чат жүйесі келесі кезеңде қосылады.',
-  msgContactAlert: 'Демо жарнама. Байланыс кейін қосылады.',
-  // AUTH
   authTitle: 'Кіру / Тіркелу',
   authSub: 'Телефон нөміріңізді енгізіңіз',
   authSubRegister: 'Сіз жаңа пайдаланушысыз. Аты-жөніңізді енгізіңіз',
@@ -454,10 +453,27 @@ const TRANSLATIONS = {
   errPhone: 'Телефон нөмірін дұрыс енгізіңіз',
   errName: 'Аты-жөніңізді енгізіңіз',
   errNetwork: 'Желі қатесі. Қайталап көріңіз.',
-  logoutBtn: 'Шығу',
-  closeBtn: 'Жабу',
-  roleSeekerShort: 'Жұмыс іздеуші',
-  roleEmployerShort: 'Жұмыс беруші'
+  logoutBtn: 'Шығу', closeBtn: 'Жабу',
+  roleSeekerShort: 'Жұмыс іздеуші', roleEmployerShort: 'Жұмыс беруші',
+  addJobTitle: 'Жұмыс жариялау',
+  addJobSub: 'Жарнамаңызды толтырыңыз',
+  jobTitleLabel: 'Жұмыс атауы *',
+  jobKindLabel: 'Жұмыс түрі *',
+  jobKindSelect: 'Таңдаңыз...',
+  jobCityLabel: 'Қала *',
+  jobCitySelect: 'Таңдаңыз...',
+  jobSalaryLabel: 'Жалақы *',
+  jobWorkersLabel: 'Адам саны *',
+  jobPhoneLabel: 'Байланыс телефоны *',
+  jobWhatsappLabel: 'WhatsApp (міндетті емес)',
+  jobDescLabel: 'Сипаттама (міндетті емес)',
+  publishBtn: 'Жариялау',
+  jobPublished: 'Жарнама сәтті жарияланды!',
+  errJobTitle: 'Жұмыс атауын енгізіңіз (кемінде 3 таңба)',
+  errJobKind: 'Жұмыс түрін таңдаңыз',
+  errJobCity: 'Қаланы таңдаңыз',
+  errJobSalary: 'Жалақыны енгізіңіз',
+  errJobPhone: 'Байланыс телефонын енгізіңіз'
  },
  ru: {
   searchShort: 'Поиск работы...', register: 'Регистрация', menu: 'Меню',
@@ -473,28 +489,19 @@ const TRANSLATIONS = {
   searchHint: 'Например: «склад», «стройка», «сад» — напишите и ищите',
   directions: 'Направления работы', addJob: '＋ Опубликовать работу', searchJobs: 'Искать работу',
   jobAds: 'Объявления о работе',
-  job1Title: 'Требуются грузчики на склад', job2Title: 'Нужен помощник на мероприятие',
-  job3Title: 'Покраска внутренних помещений дома', job4Title: 'Требуются люди для сбора урожая в саду',
   perDay: 'день', perHour: 'час', byAgreement: 'по договорённости',
-  workersNeed1: 'нужен 1 мастер', workersNeed2: 'нужно 2 человека',
-  workersNeed3: 'нужно 3 человека', workersNeed5: 'нужно 5 человек',
-  oneDayJob: 'Работа на один день', fiveHours: '5 часов',
-  untilDone: 'До завершения работы', seasonalJob: 'Сезонная работа',
-  contactBtn: 'Связаться',
+  workersNeed: 'человек нужно', workersNeed1: 'нужен 1 человек',
+  contactBtn: 'Связаться', whatsappBtn: 'WhatsApp',
   emptyResult: 'По этому запросу пока ничего не найдено.',
+  loadingJobs: 'Загрузка...',
   footerDesc: 'Платформа для поиска и публикации работы по Казахстану.',
   navHome: 'Главная', navFavorites: 'Избранное', navAdd: 'Создать', navChat: 'Чат', navProfile: 'Профиль',
-  msgRegister: 'Окно регистрации откроется',
   msgProfile: 'Страница профиля будет добавлена на следующем этапе.',
   msgFavorites: 'Страница избранного будет добавлена на следующем этапе.',
   msgMyjobs: 'Мои объявления будут добавлены на следующем этапе.',
-  msgLogin: 'Система входа будет добавлена на следующем этапе.',
   msgHelp: 'Страница помощи будет добавлена на следующем этапе.',
   msgContact: 'Страница контактов будет добавлена на следующем этапе.',
-  msgAddJob: 'Форма публикации работы будет добавлена на следующем этапе.',
   msgChat: 'Система чата будет добавлена на следующем этапе.',
-  msgContactAlert: 'Демо объявление. Контакты будут позже.',
-  // AUTH
   authTitle: 'Вход / Регистрация',
   authSub: 'Введите номер телефона',
   authSubRegister: 'Вы новый пользователь. Введите имя',
@@ -510,10 +517,27 @@ const TRANSLATIONS = {
   errPhone: 'Введите корректный номер телефона',
   errName: 'Введите имя',
   errNetwork: 'Ошибка сети. Попробуйте снова.',
-  logoutBtn: 'Выйти',
-  closeBtn: 'Закрыть',
-  roleSeekerShort: 'Соискатель',
-  roleEmployerShort: 'Работодатель'
+  logoutBtn: 'Выйти', closeBtn: 'Закрыть',
+  roleSeekerShort: 'Соискатель', roleEmployerShort: 'Работодатель',
+  addJobTitle: 'Опубликовать работу',
+  addJobSub: 'Заполните объявление',
+  jobTitleLabel: 'Название работы *',
+  jobKindLabel: 'Вид работы *',
+  jobKindSelect: 'Выберите...',
+  jobCityLabel: 'Город *',
+  jobCitySelect: 'Выберите...',
+  jobSalaryLabel: 'Зарплата *',
+  jobWorkersLabel: 'Кол-во людей *',
+  jobPhoneLabel: 'Контактный телефон *',
+  jobWhatsappLabel: 'WhatsApp (необязательно)',
+  jobDescLabel: 'Описание (необязательно)',
+  publishBtn: 'Опубликовать',
+  jobPublished: 'Объявление успешно опубликовано!',
+  errJobTitle: 'Введите название работы (минимум 3 символа)',
+  errJobKind: 'Выберите вид работы',
+  errJobCity: 'Выберите город',
+  errJobSalary: 'Введите зарплату',
+  errJobPhone: 'Введите контактный телефон'
  },
  en: {
   searchShort: 'Search jobs...', register: 'Sign up', menu: 'Menu',
@@ -529,28 +553,19 @@ const TRANSLATIONS = {
   searchHint: 'e.g. "warehouse", "construction", "garden" — type and search',
   directions: 'Job directions', addJob: '＋ Post a job', searchJobs: 'Search jobs',
   jobAds: 'Job listings',
-  job1Title: 'Warehouse loaders needed', job2Title: 'Event assistant needed',
-  job3Title: 'Interior house painting job', job4Title: 'People needed for harvest in the garden',
   perDay: 'day', perHour: 'hour', byAgreement: 'by agreement',
-  workersNeed1: '1 master needed', workersNeed2: '2 people needed',
-  workersNeed3: '3 people needed', workersNeed5: '5 people needed',
-  oneDayJob: 'One-day job', fiveHours: '5 hours',
-  untilDone: 'Until the job is done', seasonalJob: 'Seasonal work',
-  contactBtn: 'Contact',
+  workersNeed: 'people needed', workersNeed1: '1 person needed',
+  contactBtn: 'Contact', whatsappBtn: 'WhatsApp',
   emptyResult: 'No jobs found for this search.',
+  loadingJobs: 'Loading...',
   footerDesc: 'Job search and posting platform across Kazakhstan.',
   navHome: 'Home', navFavorites: 'Favorites', navAdd: 'Add', navChat: 'Chat', navProfile: 'Profile',
-  msgRegister: 'Registration window will open',
   msgProfile: 'Profile page will be added in the next stage.',
   msgFavorites: 'Favorites page will be added in the next stage.',
   msgMyjobs: 'My listings will be added in the next stage.',
-  msgLogin: 'Login system will be added in the next stage.',
   msgHelp: 'Help page will be added in the next stage.',
   msgContact: 'Contact page will be added in the next stage.',
-  msgAddJob: 'Job posting form will be added in the next stage.',
   msgChat: 'Chat system will be added in the next stage.',
-  msgContactAlert: 'Demo listing. Contacts will be added later.',
-  // AUTH
   authTitle: 'Login / Register',
   authSub: 'Enter your phone number',
   authSubRegister: 'You are a new user. Enter your name',
@@ -566,14 +581,32 @@ const TRANSLATIONS = {
   errPhone: 'Enter a valid phone number',
   errName: 'Enter your name',
   errNetwork: 'Network error. Try again.',
-  logoutBtn: 'Log out',
-  closeBtn: 'Close',
-  roleSeekerShort: 'Job seeker',
-  roleEmployerShort: 'Employer'
+  logoutBtn: 'Log out', closeBtn: 'Close',
+  roleSeekerShort: 'Job seeker', roleEmployerShort: 'Employer',
+  addJobTitle: 'Post a job',
+  addJobSub: 'Fill in the listing',
+  jobTitleLabel: 'Job title *',
+  jobKindLabel: 'Job type *',
+  jobKindSelect: 'Select...',
+  jobCityLabel: 'City *',
+  jobCitySelect: 'Select...',
+  jobSalaryLabel: 'Salary *',
+  jobWorkersLabel: 'Workers needed *',
+  jobPhoneLabel: 'Contact phone *',
+  jobWhatsappLabel: 'WhatsApp (optional)',
+  jobDescLabel: 'Description (optional)',
+  publishBtn: 'Publish',
+  jobPublished: 'Job published successfully!',
+  errJobTitle: 'Enter a job title (min 3 chars)',
+  errJobKind: 'Select a job type',
+  errJobCity: 'Select a city',
+  errJobSalary: 'Enter a salary',
+  errJobPhone: 'Enter a contact phone'
  }
 };
 
 let currentLang = 'kk';
+let allJobs = [];
 
 function t(key){
  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
@@ -594,12 +627,11 @@ function applyLang(lang){
   b.classList.toggle('active', b.getAttribute('data-lang') === lang);
  });
 
+ renderJobs(allJobs);
  setTimeout(()=>{ if(typeof updateAuthUI === 'function') updateAuthUI(); }, 0);
 }
 
-function setLang(lang){
- applyLang(lang);
-}
+function setLang(lang){ applyLang(lang); }
 
 function focusSearch(){
  const box=document.getElementById('searchBox');
@@ -650,7 +682,8 @@ function closeMenu(){
 function menuAction(action){
  closeMenu();
  if(action==='profile'){ showProfile(); return; }
- const map={favorites:'msgFavorites',myjobs:'msgMyjobs',help:'msgHelp',contact:'msgContact'};
+ if(action==='myjobs'){ alert(t('msgMyjobs')); return; }
+ const map={favorites:'msgFavorites',help:'msgHelp',contact:'msgContact'};
  alert(t(map[action]||'msgHelp'));
 }
 
@@ -669,39 +702,147 @@ function bottomNav(action,btn){
  alert(t(map[action]||'msgHelp'));
 }
 
+/* ===== JOBS: жүктеу және көрсету ===== */
+async function loadJobs(){
+ const listEl = document.getElementById('jobList');
+ try {
+  const res = await fetch('/api/jobs');
+  const data = await res.json();
+  allJobs = data.jobs || [];
+  renderJobs(allJobs);
+ } catch(e){
+  console.error(e);
+  listEl.innerHTML = '<div class="loading">' + t('errNetwork') + '</div>';
+ }
+}
+
+function renderJobs(jobs){
+ const listEl = document.getElementById('jobList');
+ const emptyEl = document.getElementById('empty');
+
+ if (!jobs || jobs.length === 0) {
+  listEl.innerHTML = '';
+  emptyEl.style.display = 'block';
+  return;
+ }
+ emptyEl.style.display = 'none';
+
+ listEl.innerHTML = jobs.map(j => {
+  const kindLabel = t('kind' + j.kind.charAt(0).toUpperCase() + j.kind.slice(1));
+  const tagClass = 'TULPAR ' + (j.kind || '').toUpperCase();
+  const workers = j.workers_needed || 1;
+  const workersText = workers === 1 ? t('workersNeed1') : workers + ' ' + t('workersNeed');
+  const phone = j.contact_phone || '';
+  const wa = j.contact_whatsapp || j.contact_phone || '';
+  const waLink = 'https://wa.me/' + String(wa).replace(/\D/g,'');
+  const telLink = 'tel:' + String(phone).replace(/\s+/g,'');
+  const desc = j.description ? '<div class="job-desc">' + escapeHtml(j.description) + '</div>' : '';
+  return `
+   <article class="job" data-kind="${j.kind}" data-city="${escapeHtml(j.city)}">
+    <button class="fav" onclick="toggleFav(this)">♡</button>
+    <span class="tag">${tagClass}</span>
+    <h3>${escapeHtml(j.title)}</h3>
+    <div class="salary">${escapeHtml(j.salary)}</div>
+    <div class="info">
+     📍 ${escapeHtml(j.city)}<br>
+     👥 ${workersText}
+    </div>
+    ${desc}
+    <div style="margin-top:10px">
+     <a href="${telLink}" class="contact" style="text-decoration:none;display:inline-block">${t('contactBtn')}</a>
+     ${wa ? `<a href="${waLink}" target="_blank" rel="noopener" class="contact whatsapp" style="text-decoration:none;display:inline-block">${t('whatsappBtn')}</a>` : ''}
+    </div>
+   </article>
+  `;
+ }).join('');
+}
+
+function escapeHtml(s){
+ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ===== ADD JOB ===== */
 function addJob(){
  const user = getAuthUser();
- if(!user){
-  openAuthModal();
-  return;
- }
- alert(t('msgAddJob'));
+ if(!user){ openAuthModal(); return; }
+
+ document.getElementById('jobModal').classList.add('open');
+ document.body.style.overflow='hidden';
+ document.getElementById('jobTitle').value='';
+ document.getElementById('jobKind').value='';
+ document.getElementById('jobCity').value='';
+ document.getElementById('jobSalary').value='';
+ document.getElementById('jobWorkers').value='1';
+ document.getElementById('jobPhone').value = user.phone || '';
+ document.getElementById('jobWhatsapp').value='';
+ document.getElementById('jobDesc').value='';
+ document.getElementById('jobError').classList.remove('show');
 }
 
-function contactJob(){
- const user = getAuthUser();
- if(!user){
-  openAuthModal();
-  return;
- }
- alert(t('msgContactAlert'));
+function closeJobModal(){
+ document.getElementById('jobModal').classList.remove('open');
+ document.body.style.overflow='';
 }
 
-/* =========================================================
-   AUTH (тіркелу / кіру)
-   ========================================================= */
+async function submitJob(){
+ const title = document.getElementById('jobTitle').value.trim();
+ const kind = document.getElementById('jobKind').value;
+ const city = document.getElementById('jobCity').value;
+ const salary = document.getElementById('jobSalary').value.trim();
+ const workers = document.getElementById('jobWorkers').value;
+ const phone = document.getElementById('jobPhone').value.trim();
+ const whatsapp = document.getElementById('jobWhatsapp').value.trim();
+ const desc = document.getElementById('jobDesc').value.trim();
+ const errEl = document.getElementById('jobError');
+ errEl.classList.remove('show');
+
+ if (!title || title.length < 3) { errEl.textContent = t('errJobTitle'); errEl.classList.add('show'); return; }
+ if (!kind) { errEl.textContent = t('errJobKind'); errEl.classList.add('show'); return; }
+ if (!city) { errEl.textContent = t('errJobCity'); errEl.classList.add('show'); return; }
+ if (!salary) { errEl.textContent = t('errJobSalary'); errEl.classList.add('show'); return; }
+ if (!phone || phone.replace(/\D/g,'').length < 10) { errEl.textContent = t('errJobPhone'); errEl.classList.add('show'); return; }
+
+ const btn = document.getElementById('jobBtn');
+ btn.disabled = true;
+ btn.innerHTML = '...';
+
+ try {
+  const user = getAuthUser();
+  const res = await fetch('/api/jobs', {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify({
+    title, description: desc, kind, city, salary,
+    workers_needed: workers, contact_phone: phone,
+    contact_whatsapp: whatsapp || phone,
+    employer_phone: user ? user.phone : null
+   })
+  });
+  const data = await res.json();
+
+  if (data.job) {
+   closeJobModal();
+   await loadJobs();
+   alert(t('jobPublished'));
+  } else {
+   errEl.textContent = data.error || t('errNetwork');
+   errEl.classList.add('show');
+  }
+ } catch(e){
+  errEl.textContent = t('errNetwork');
+  errEl.classList.add('show');
+ }
+ btn.disabled = false;
+ btn.innerHTML = '<span>' + t('publishBtn') + '</span>';
+}
+
+/* ===== AUTH ===== */
 const AUTH_KEY = 'tulpar_user';
 let authPhone = '';
 
-function getAuthUser(){
- try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch(e){ return null; }
-}
-function setAuthUser(user){
- try { localStorage.setItem(AUTH_KEY, JSON.stringify(user)); } catch(e){}
-}
-function clearAuthUser(){
- try { localStorage.removeItem(AUTH_KEY); } catch(e){}
-}
+function getAuthUser(){ try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch(e){ return null; } }
+function setAuthUser(user){ try { localStorage.setItem(AUTH_KEY, JSON.stringify(user)); } catch(e){} }
+function clearAuthUser(){ try { localStorage.removeItem(AUTH_KEY); } catch(e){} }
 
 function openAuthModal(){
  const user = getAuthUser();
@@ -728,12 +869,7 @@ async function authStep1(){
  const phone = document.getElementById('authPhone').value.trim();
  const errEl = document.getElementById('authError');
  errEl.classList.remove('show');
-
- if (!phone || phone.replace(/\D/g,'').length < 10) {
-  errEl.textContent = t('errPhone');
-  errEl.classList.add('show');
-  return;
- }
+ if (!phone || phone.replace(/\D/g,'').length < 10) { errEl.textContent = t('errPhone'); errEl.classList.add('show'); return; }
 
  const btn = document.getElementById('authBtn1');
  btn.disabled = true;
@@ -742,22 +878,19 @@ async function authStep1(){
  try {
   const res = await fetch('/api/auth?phone=' + encodeURIComponent(phone));
   const data = await res.json();
-
   if (data.exists && data.user) {
    setAuthUser(data.user);
    closeAuthModal();
    updateAuthUI();
    return;
   }
-
   authPhone = phone;
   document.getElementById('authStep1').style.display = 'none';
   document.getElementById('authStep2').style.display = 'block';
   document.getElementById('authSub').textContent = t('authSubRegister');
   document.getElementById('authBtn2').innerHTML = '<span>' + t('registerBtn') + '</span>';
   setTimeout(()=>document.getElementById('authName').focus(), 300);
-
- } catch(e) {
+ } catch(e){
   errEl.textContent = t('errNetwork');
   errEl.classList.add('show');
  }
@@ -771,12 +904,7 @@ async function authStep2(){
  const role = document.getElementById('authRole').value;
  const errEl = document.getElementById('authError');
  errEl.classList.remove('show');
-
- if (!full_name || full_name.length < 2) {
-  errEl.textContent = t('errName');
-  errEl.classList.add('show');
-  return;
- }
+ if (!full_name || full_name.length < 2) { errEl.textContent = t('errName'); errEl.classList.add('show'); return; }
 
  const btn = document.getElementById('authBtn2');
  btn.disabled = true;
@@ -789,7 +917,6 @@ async function authStep2(){
    body: JSON.stringify({ phone: authPhone, full_name, city, role })
   });
   const data = await res.json();
-
   if (data.user) {
    setAuthUser(data.user);
    closeAuthModal();
@@ -798,7 +925,7 @@ async function authStep2(){
    errEl.textContent = data.error || t('errNetwork');
    errEl.classList.add('show');
   }
- } catch(e) {
+ } catch(e){
   errEl.textContent = t('errNetwork');
   errEl.classList.add('show');
  }
@@ -810,7 +937,6 @@ function updateAuthUI(){
  const user = getAuthUser();
  const regBtn = document.getElementById('headerAuthBtn');
  if (!regBtn) return;
-
  if (user) {
   regBtn.textContent = user.full_name.split(' ')[0] + ' ✓';
   regBtn.onclick = () => showProfile();
@@ -850,6 +976,7 @@ document.addEventListener('keydown',e=>{
   closeMenu();
   closeAuthModal();
   closeProfileModal();
+  closeJobModal();
  }
 });
 document.getElementById('keyword').addEventListener('keypress',e=>{ if(e.key==='Enter') searchJobs(); });
@@ -860,6 +987,7 @@ try {
 } catch(e){}
 applyLang(currentLang);
 updateAuthUI();
+loadJobs();
 </script>
 </body>
 </html>
