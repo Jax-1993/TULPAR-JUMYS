@@ -98,7 +98,6 @@ footer strong{color:#e9b84c}
 .bottom-nav button .plus{background:#e9b84c;color:#102b24;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;margin-top:-18px;box-shadow:0 3px 10px rgba(233,184,76,.5)}
 .bottom-nav button .plus-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}
 
-/* ===== MODALS ===== */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.open{display:flex}
 .modal{background:white;border-radius:16px;padding:24px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.3);position:relative;max-height:90vh;overflow-y:auto}
@@ -172,7 +171,6 @@ footer strong{color:#e9b84c}
 <div class="menu-panel" id="menuPanel">
  <button class="menu-close" onclick="closeMenu()">×</button>
  <h3 data-i18n="menu">Мәзір</h3>
-
  <button onclick="menuAction('profile')"><span data-i18n="profile">👤 Профиль</span></button>
  <button onclick="menuAction('favorites')"><span data-i18n="favorites">⭐ Таңдаулылар</span></button>
  <button onclick="menuAction('myjobs')"><span data-i18n="myjobs">📋 Менің жарнамаларым</span></button>
@@ -180,7 +178,6 @@ footer strong{color:#e9b84c}
  <button onclick="closeMenu(); openAuthModal()"><span data-i18n="register">📱 Тіркелу</span></button>
  <button onclick="closeMenu(); openAuthModal()"><span data-i18n="login">🔑 Кіру</span></button>
  <div class="divider"></div>
-
  <div class="lang-title" data-i18n="language">🌐 Тіл</div>
  <div class="lang-list">
   <button class="lang-btn" data-lang="kk" onclick="setLang('kk')">Қазақша</button>
@@ -188,7 +185,6 @@ footer strong{color:#e9b84c}
   <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
  </div>
  <div class="divider"></div>
-
  <button onclick="menuAction('help')"><span data-i18n="help">❓ Көмек</span></button>
  <button onclick="menuAction('contact')"><span data-i18n="contact">📞 Байланыс</span></button>
 </div>
@@ -197,7 +193,6 @@ footer strong{color:#e9b84c}
  <div class="hero-inner">
   <h1 data-i18n="heroTitle">Жұмыс керек пе?</h1>
   <p data-i18n="heroSubtitle">Сағаттық, келісімді, көтерме және маусымдық жұмыс тап.<br>Қазақстанның кез келген өңірінен!</p>
-
   <div class="search" id="searchBox">
    <input id="keyword" data-i18n-placeholder="searchPlaceholder" placeholder="Мысалы: қойма, құрылыс, бақша...">
    <select id="city">
@@ -295,7 +290,6 @@ footer strong{color:#e9b84c}
   <button class="modal-close" onclick="closeAuthModal()">×</button>
   <h2 id="authTitle" data-i18n="authTitle">Кіру / Тіркелу</h2>
   <p class="sub" id="authSub" data-i18n="authSub">Телефон нөміріңізді енгізіңіз</p>
-
   <div id="authStep1">
    <label data-i18n="phoneLabel">Телефон нөмірі</label>
    <input id="authPhone" type="tel" placeholder="+7 701 123 45 67" autocomplete="tel">
@@ -303,7 +297,6 @@ footer strong{color:#e9b84c}
     <span data-i18n="continueBtn">Жалғастыру</span>
    </button>
   </div>
-
   <div id="authStep2" style="display:none">
    <label data-i18n="nameLabel">Аты-жөніңіз</label>
    <input id="authName" type="text" placeholder="Аты-жөні" autocomplete="name">
@@ -324,7 +317,6 @@ footer strong{color:#e9b84c}
     <span data-i18n="registerBtn">Тіркелу</span>
    </button>
   </div>
-
   <div class="error" id="authError"></div>
   <div class="hint" data-i18n="authHint">Телефон нөміріңіз — сіздің аккаунтыңыз. Бір нөмір = бір аккаунт.</div>
  </div>
@@ -337,7 +329,6 @@ footer strong{color:#e9b84c}
   <div class="profile-avatar" id="profileAvatar">A</div>
   <div class="profile-name" id="profileName">—</div>
   <div class="profile-role" id="profileRole">—</div>
-
   <div class="profile-row">
    <span class="lbl" data-i18n="phoneLabel">Телефон</span>
    <span class="val" id="profilePhone">—</span>
@@ -346,7 +337,6 @@ footer strong{color:#e9b84c}
    <span class="lbl" data-i18n="cityLabel">Қала</span>
    <span class="val" id="profileCity">—</span>
   </div>
-
   <div class="profile-btns">
    <button class="btn-logout" onclick="logout()" data-i18n="logoutBtn">Шығу</button>
    <button class="btn-close-p" onclick="closeProfileModal()" data-i18n="closeBtn">Жабу</button>
@@ -360,10 +350,8 @@ footer strong{color:#e9b84c}
   <button class="modal-close" onclick="closeJobModal()">×</button>
   <h2 data-i18n="addJobTitle">Жұмыс жариялау</h2>
   <p class="sub" data-i18n="addJobSub">Жарнамаңызды толтырыңыз</p>
-
   <label data-i18n="jobTitleLabel">Жұмыс атауы *</label>
   <input id="jobTitle" type="text" placeholder="Мысалы: Қоймаға жүк түсірушілер">
-
   <label data-i18n="jobKindLabel">Жұмыс түрі *</label>
   <select id="jobKind">
    <option value="" data-i18n="jobKindSelect">Таңдаңыз...</option>
@@ -372,7 +360,6 @@ footer strong{color:#e9b84c}
    <option value="koterme" data-i18n="kindKoterme">Көтерме жұмыс</option>
    <option value="mausym" data-i18n="kindMausym">Маусымдық жұмыс</option>
   </select>
-
   <label data-i18n="jobCityLabel">Қала *</label>
   <select id="jobCity">
    <option value="" data-i18n="jobCitySelect">Таңдаңыз...</option>
@@ -380,7 +367,6 @@ footer strong{color:#e9b84c}
    <option>Талдықорған</option><option>Өскемен</option><option>Семей</option>
    <option>Үржар</option><option>Қарағанды</option>
   </select>
-
   <div class="row-2">
    <div>
     <label data-i18n="jobSalaryLabel">Жалақы *</label>
@@ -391,20 +377,15 @@ footer strong{color:#e9b84c}
     <input id="jobWorkers" type="number" min="1" value="1">
    </div>
   </div>
-
   <label data-i18n="jobPhoneLabel">Байланыс телефоны *</label>
   <input id="jobPhone" type="tel" placeholder="+7 701 123 45 67">
-
   <label data-i18n="jobWhatsappLabel">WhatsApp (міндетті емес)</label>
   <input id="jobWhatsapp" type="tel" placeholder="Бос қалдырсаңыз — телефонмен бірдей">
-
   <label data-i18n="jobDescLabel">Сипаттама (міндетті емес)</label>
   <textarea id="jobDesc" placeholder="Жұмыс туралы толығырақ..."></textarea>
-
   <button class="btn-primary" id="jobBtn" onclick="submitJob()">
    <span data-i18n="publishBtn">Жариялау</span>
   </button>
-
   <div class="error" id="jobError"></div>
  </div>
 </div>
@@ -425,7 +406,6 @@ const TRANSLATIONS = {
   searchHint: 'Мысалы: «қойма», «құрылыс», «бақша» деп жазып іздеңіз',
   directions: 'Жұмыс бағыттары', addJob: '＋ Жұмыс жариялау', searchJobs: 'Жұмыс іздеу',
   jobAds: 'Жұмыс жарнамалары',
-  perDay: 'күн', perHour: 'сағат', byAgreement: 'келісім бойынша',
   workersNeed: 'адам керек', workersNeed1: '1 адам керек',
   contactBtn: 'Байланысу', whatsappBtn: 'WhatsApp',
   emptyResult: 'Бұл іздеу бойынша әзірге жұмыс табылмады.',
@@ -473,7 +453,12 @@ const TRANSLATIONS = {
   errJobKind: 'Жұмыс түрін таңдаңыз',
   errJobCity: 'Қаланы таңдаңыз',
   errJobSalary: 'Жалақыны енгізіңіз',
-  errJobPhone: 'Байланыс телефонын енгізіңіз'
+  errJobPhone: 'Байланыс телефонын енгізіңіз',
+  favoritesTitle: 'Таңдаулылар',
+  favEmpty: 'Әзірге таңдаулы жарнамалар жоқ. Жүрекшені басып қосыңыз.',
+  favAdded: 'Таңдаулыға қосылды',
+  favRemoved: 'Таңдаулылардан өшірілді',
+  favNeedLogin: 'Таңдаулыға қосу үшін тіркеліңіз'
  },
  ru: {
   searchShort: 'Поиск работы...', register: 'Регистрация', menu: 'Меню',
@@ -489,7 +474,6 @@ const TRANSLATIONS = {
   searchHint: 'Например: «склад», «стройка», «сад» — напишите и ищите',
   directions: 'Направления работы', addJob: '＋ Опубликовать работу', searchJobs: 'Искать работу',
   jobAds: 'Объявления о работе',
-  perDay: 'день', perHour: 'час', byAgreement: 'по договорённости',
   workersNeed: 'человек нужно', workersNeed1: 'нужен 1 человек',
   contactBtn: 'Связаться', whatsappBtn: 'WhatsApp',
   emptyResult: 'По этому запросу пока ничего не найдено.',
@@ -537,7 +521,12 @@ const TRANSLATIONS = {
   errJobKind: 'Выберите вид работы',
   errJobCity: 'Выберите город',
   errJobSalary: 'Введите зарплату',
-  errJobPhone: 'Введите контактный телефон'
+  errJobPhone: 'Введите контактный телефон',
+  favoritesTitle: 'Избранные',
+  favEmpty: 'Пока нет избранных объявлений. Нажмите на сердечко, чтобы добавить.',
+  favAdded: 'Добавлено в избранное',
+  favRemoved: 'Удалено из избранного',
+  favNeedLogin: 'Войдите, чтобы добавлять в избранное'
  },
  en: {
   searchShort: 'Search jobs...', register: 'Sign up', menu: 'Menu',
@@ -553,7 +542,6 @@ const TRANSLATIONS = {
   searchHint: 'e.g. "warehouse", "construction", "garden" — type and search',
   directions: 'Job directions', addJob: '＋ Post a job', searchJobs: 'Search jobs',
   jobAds: 'Job listings',
-  perDay: 'day', perHour: 'hour', byAgreement: 'by agreement',
   workersNeed: 'people needed', workersNeed1: '1 person needed',
   contactBtn: 'Contact', whatsappBtn: 'WhatsApp',
   emptyResult: 'No jobs found for this search.',
@@ -601,12 +589,19 @@ const TRANSLATIONS = {
   errJobKind: 'Select a job type',
   errJobCity: 'Select a city',
   errJobSalary: 'Enter a salary',
-  errJobPhone: 'Enter a contact phone'
+  errJobPhone: 'Enter a contact phone',
+  favoritesTitle: 'Favorites',
+  favEmpty: 'No favorites yet. Tap the heart to add.',
+  favAdded: 'Added to favorites',
+  favRemoved: 'Removed from favorites',
+  favNeedLogin: 'Log in to add favorites'
  }
 };
 
 let currentLang = 'kk';
 let allJobs = [];
+let favoriteIds = [];
+let showOnlyFavorites = false;
 
 function t(key){
  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
@@ -627,7 +622,7 @@ function applyLang(lang){
   b.classList.toggle('active', b.getAttribute('data-lang') === lang);
  });
 
- renderJobs(allJobs);
+ renderJobs(currentJobsView());
  setTimeout(()=>{ if(typeof updateAuthUI === 'function') updateAuthUI(); }, 0);
 }
 
@@ -682,34 +677,106 @@ function closeMenu(){
 function menuAction(action){
  closeMenu();
  if(action==='profile'){ showProfile(); return; }
+ if(action==='favorites'){ bottomNav('favorites', document.querySelector('.bottom-nav button:nth-child(2)')); return; }
  if(action==='myjobs'){ alert(t('msgMyjobs')); return; }
- const map={favorites:'msgFavorites',help:'msgHelp',contact:'msgContact'};
+ const map={help:'msgHelp',contact:'msgContact'};
  alert(t(map[action]||'msgHelp'));
-}
-
-function toggleFav(btn){
- btn.classList.toggle('active');
- btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
 }
 
 function bottomNav(action,btn){
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- if(action==='home'){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+ if(btn) btn.classList.add('active');
+ if(action==='home'){ showOnlyFavorites=false; renderJobs(allJobs); window.scrollTo({top:0,behavior:'smooth'}); return; }
  if(action==='profile'){ showProfile(); return; }
  if(action==='add'){ addJob(); return; }
- const map={favorites:'msgFavorites',chat:'msgChat'};
- alert(t(map[action]||'msgHelp'));
+ if(action==='favorites'){
+  showOnlyFavorites = true;
+  renderJobs(currentJobsView());
+  document.getElementById('jobs').scrollIntoView({behavior:'smooth'});
+  return;
+ }
+ if(action==='chat'){ alert(t('msgChat')); }
 }
 
-/* ===== JOBS: жүктеу және көрсету ===== */
+/* ===== FAVORITES ===== */
+async function loadFavorites(){
+ const user = getAuthUser();
+ if (!user) { favoriteIds = []; renderJobs(currentJobsView()); return; }
+ try {
+  const res = await fetch('/api/favorites?phone=' + encodeURIComponent(user.phone));
+  const data = await res.json();
+  favoriteIds = data.favorites || [];
+ } catch(e){
+  favoriteIds = [];
+ }
+ renderJobs(currentJobsView());
+}
+
+async function toggleFav(btn){
+ const user = getAuthUser();
+ if (!user) { openAuthModal(); return; }
+
+ const jobEl = btn.closest('.job');
+ const jobId = parseInt(jobEl.dataset.id);
+ if (!jobId) return;
+
+ const isActive = btn.classList.contains('active');
+ // Оптимистік UI
+ if (isActive) {
+  favoriteIds = favoriteIds.filter(id => id !== jobId);
+ } else {
+  favoriteIds.push(jobId);
+ }
+ updateFavButtons();
+
+ try {
+  const res = await fetch('/api/favorites', {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify({ phone: user.phone, job_id: jobId })
+  });
+  const data = await res.json();
+  if (data.action === 'added') {
+   // OK
+  } else if (data.action === 'removed') {
+   favoriteIds = favoriteIds.filter(id => id !== jobId);
+  }
+  updateFavButtons();
+  if (showOnlyFavorites) renderJobs(currentJobsView());
+ } catch(e){
+  // Қайтару
+  if (isActive) favoriteIds.push(jobId);
+  else favoriteIds = favoriteIds.filter(id => id !== jobId);
+  updateFavButtons();
+ }
+}
+
+function updateFavButtons(){
+ document.querySelectorAll('.job').forEach(job => {
+  const id = parseInt(job.dataset.id);
+  const favBtn = job.querySelector('.fav');
+  if (!favBtn) return;
+  const isFav = favoriteIds.includes(id);
+  favBtn.classList.toggle('active', isFav);
+  favBtn.textContent = isFav ? '♥' : '♡';
+ });
+}
+
+function currentJobsView(){
+ if (showOnlyFavorites) {
+  return allJobs.filter(j => favoriteIds.includes(j.id));
+ }
+ return allJobs;
+}
+
+/* ===== JOBS ===== */
 async function loadJobs(){
  const listEl = document.getElementById('jobList');
  try {
   const res = await fetch('/api/jobs');
   const data = await res.json();
   allJobs = data.jobs || [];
-  renderJobs(allJobs);
+  await loadFavorites();
  } catch(e){
   console.error(e);
   listEl.innerHTML = '<div class="loading">' + t('errNetwork') + '</div>';
@@ -722,13 +789,13 @@ function renderJobs(jobs){
 
  if (!jobs || jobs.length === 0) {
   listEl.innerHTML = '';
+  emptyEl.textContent = showOnlyFavorites ? t('favEmpty') : t('emptyResult');
   emptyEl.style.display = 'block';
   return;
  }
  emptyEl.style.display = 'none';
 
  listEl.innerHTML = jobs.map(j => {
-  const kindLabel = t('kind' + j.kind.charAt(0).toUpperCase() + j.kind.slice(1));
   const tagClass = 'TULPAR ' + (j.kind || '').toUpperCase();
   const workers = j.workers_needed || 1;
   const workersText = workers === 1 ? t('workersNeed1') : workers + ' ' + t('workersNeed');
@@ -737,9 +804,10 @@ function renderJobs(jobs){
   const waLink = 'https://wa.me/' + String(wa).replace(/\D/g,'');
   const telLink = 'tel:' + String(phone).replace(/\s+/g,'');
   const desc = j.description ? '<div class="job-desc">' + escapeHtml(j.description) + '</div>' : '';
+  const isFav = favoriteIds.includes(j.id);
   return `
-   <article class="job" data-kind="${j.kind}" data-city="${escapeHtml(j.city)}">
-    <button class="fav" onclick="toggleFav(this)">♡</button>
+   <article class="job" data-id="${j.id}" data-kind="${j.kind}" data-city="${escapeHtml(j.city)}">
+    <button class="fav ${isFav ? 'active' : ''}" onclick="toggleFav(this)">${isFav ? '♥' : '♡'}</button>
     <span class="tag">${tagClass}</span>
     <h3>${escapeHtml(j.title)}</h3>
     <div class="salary">${escapeHtml(j.salary)}</div>
@@ -765,7 +833,6 @@ function escapeHtml(s){
 function addJob(){
  const user = getAuthUser();
  if(!user){ openAuthModal(); return; }
-
  document.getElementById('jobModal').classList.add('open');
  document.body.style.overflow='hidden';
  document.getElementById('jobTitle').value='';
@@ -795,7 +862,6 @@ async function submitJob(){
  const desc = document.getElementById('jobDesc').value.trim();
  const errEl = document.getElementById('jobError');
  errEl.classList.remove('show');
-
  if (!title || title.length < 3) { errEl.textContent = t('errJobTitle'); errEl.classList.add('show'); return; }
  if (!kind) { errEl.textContent = t('errJobKind'); errEl.classList.add('show'); return; }
  if (!city) { errEl.textContent = t('errJobCity'); errEl.classList.add('show'); return; }
@@ -805,7 +871,6 @@ async function submitJob(){
  const btn = document.getElementById('jobBtn');
  btn.disabled = true;
  btn.innerHTML = '...';
-
  try {
   const user = getAuthUser();
   const res = await fetch('/api/jobs', {
@@ -819,7 +884,6 @@ async function submitJob(){
    })
   });
   const data = await res.json();
-
   if (data.job) {
    closeJobModal();
    await loadJobs();
@@ -847,7 +911,6 @@ function clearAuthUser(){ try { localStorage.removeItem(AUTH_KEY); } catch(e){} 
 function openAuthModal(){
  const user = getAuthUser();
  if(user){ showProfile(); return; }
-
  document.getElementById('authModal').classList.add('open');
  document.body.style.overflow = 'hidden';
  document.getElementById('authStep1').style.display = 'block';
@@ -870,11 +933,9 @@ async function authStep1(){
  const errEl = document.getElementById('authError');
  errEl.classList.remove('show');
  if (!phone || phone.replace(/\D/g,'').length < 10) { errEl.textContent = t('errPhone'); errEl.classList.add('show'); return; }
-
  const btn = document.getElementById('authBtn1');
  btn.disabled = true;
  btn.innerHTML = '...';
-
  try {
   const res = await fetch('/api/auth?phone=' + encodeURIComponent(phone));
   const data = await res.json();
@@ -882,6 +943,7 @@ async function authStep1(){
    setAuthUser(data.user);
    closeAuthModal();
    updateAuthUI();
+   await loadFavorites();
    return;
   }
   authPhone = phone;
@@ -905,11 +967,9 @@ async function authStep2(){
  const errEl = document.getElementById('authError');
  errEl.classList.remove('show');
  if (!full_name || full_name.length < 2) { errEl.textContent = t('errName'); errEl.classList.add('show'); return; }
-
  const btn = document.getElementById('authBtn2');
  btn.disabled = true;
  btn.innerHTML = '...';
-
  try {
   const res = await fetch('/api/auth', {
    method: 'POST',
@@ -921,6 +981,7 @@ async function authStep2(){
    setAuthUser(data.user);
    closeAuthModal();
    updateAuthUI();
+   await loadFavorites();
   } else {
    errEl.textContent = data.error || t('errNetwork');
    errEl.classList.add('show');
@@ -949,13 +1010,11 @@ function updateAuthUI(){
 function showProfile(){
  const user = getAuthUser();
  if (!user) { openAuthModal(); return; }
-
  document.getElementById('profileAvatar').textContent = (user.full_name || 'A').charAt(0).toUpperCase();
  document.getElementById('profileName').textContent = user.full_name || '—';
  document.getElementById('profileRole').textContent = user.role === 'employer' ? t('roleEmployerShort') : t('roleSeekerShort');
  document.getElementById('profilePhone').textContent = user.phone || '—';
  document.getElementById('profileCity').textContent = user.city || '—';
-
  document.getElementById('profileModal').classList.add('open');
  document.body.style.overflow = 'hidden';
 }
@@ -968,7 +1027,9 @@ function closeProfileModal(){
 function logout(){
  clearAuthUser();
  closeProfileModal();
+ favoriteIds = [];
  updateAuthUI();
+ renderJobs(currentJobsView());
 }
 
 document.addEventListener('keydown',e=>{
