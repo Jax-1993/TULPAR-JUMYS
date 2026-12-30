@@ -130,6 +130,14 @@ footer strong{color:#e9b84c}
 .btn-logout{background:#f5f7f5;color:#17251f;border:1px solid #dce3de}
 .btn-close-p{background:#17613e;color:white}
 
+/* Менің жарнамаларым */
+.my-job-item{background:#f7faf8;border:1px solid #e2e8e3;border-radius:11px;padding:14px;margin-bottom:10px}
+.my-job-item h4{margin:0 0 6px;font-size:15px;color:#102b24}
+.my-job-item .meta{font-size:12px;color:#6d7a72;margin-bottom:8px}
+.my-job-item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.my-job-item .del-btn{background:#fde8e8;color:#c0392b;border:0;padding:8px 12px;border-radius:7px;font-weight:bold;font-size:12px}
+.my-job-item .del-btn:hover{background:#fbd5d5}
+
 @media(max-width:750px){
 .search{grid-template-columns:1fr 1fr}
 .search button{grid-column:span 2}
@@ -337,6 +345,14 @@ footer strong{color:#e9b84c}
    <span class="lbl" data-i18n="cityLabel">Қала</span>
    <span class="val" id="profileCity">—</span>
   </div>
+  <div class="profile-row">
+   <span class="lbl" data-i18n="myJobsCountLabel">Жарнамаларым</span>
+   <span class="val" id="profileJobsCount">0</span>
+  </div>
+  <div class="profile-row">
+   <span class="lbl" data-i18n="favCountLabel">Таңдаулылар</span>
+   <span class="val" id="profileFavCount">0</span>
+  </div>
   <div class="profile-btns">
    <button class="btn-logout" onclick="logout()" data-i18n="logoutBtn">Шығу</button>
    <button class="btn-close-p" onclick="closeProfileModal()" data-i18n="closeBtn">Жабу</button>
@@ -390,6 +406,17 @@ footer strong{color:#e9b84c}
  </div>
 </div>
 
+<!-- ===== MY JOBS MODAL ===== -->
+<div class="modal-overlay" id="myJobsModal">
+ <div class="modal">
+  <button class="modal-close" onclick="closeMyJobsModal()">×</button>
+  <h2 data-i18n="myJobsTitle">Менің жарнамаларым</h2>
+  <p class="sub" data-i18n="myJobsSub">Сіз жариялаған жарнамалар</p>
+  <div id="myJobsList"></div>
+  <div class="empty" id="myJobsEmpty" data-i18n="myJobsEmpty" style="display:none">Сіз әлі жарнама жарияламадыңыз.</div>
+ </div>
+</div>
+
 <script>
 const TRANSLATIONS = {
  kk: {
@@ -412,12 +439,9 @@ const TRANSLATIONS = {
   loadingJobs: 'Жүктелуде...',
   footerDesc: 'Қазақстан бойынша жұмыс іздеу және жұмыс жариялау платформасы.',
   navHome: 'Басты бет', navFavorites: 'Таңдаулы', navAdd: 'Қосу', navChat: 'Чат', navProfile: 'Профиль',
-  msgProfile: 'Профиль беті келесі кезеңде қосылады.',
-  msgFavorites: 'Таңдаулылар беті келесі кезеңде қосылады.',
-  msgMyjobs: 'Менің жарнамаларым келесі кезеңде қосылады.',
   msgHelp: 'Көмек беті келесі кезеңде қосылады.',
   msgContact: 'Байланыс беті келесі кезеңде қосылады.',
-  msgChat: 'Чат жүйесі келесі кезеңде қосылады.',
+  msgChat: 'Чат жүйесі әзірге WhatsApp арқылы жүзеге асады. Жарнамадағы WhatsApp батырмасын басыңыз.',
   authTitle: 'Кіру / Тіркелу',
   authSub: 'Телефон нөміріңізді енгізіңіз',
   authSubRegister: 'Сіз жаңа пайдаланушысыз. Аты-жөніңізді енгізіңіз',
@@ -458,7 +482,13 @@ const TRANSLATIONS = {
   favEmpty: 'Әзірге таңдаулы жарнамалар жоқ. Жүрекшені басып қосыңыз.',
   favAdded: 'Таңдаулыға қосылды',
   favRemoved: 'Таңдаулылардан өшірілді',
-  favNeedLogin: 'Таңдаулыға қосу үшін тіркеліңіз'
+  favNeedLogin: 'Таңдаулыға қосу үшін тіркеліңіз',
+  myJobsTitle: 'Менің жарнамаларым',
+  myJobsSub: 'Сіз жариялаған жарнамалар',
+  myJobsEmpty: 'Сіз әлі жарнама жарияламадыңыз.',
+  myJobsCountLabel: 'Жарнамаларым', favCountLabel: 'Таңдаулылар',
+  deleteBtn: 'Өшіру', confirmDelete: 'Бұл жарнаманы өшіргіңіз келе ме?',
+  deleted: 'Жарнама өшірілді'
  },
  ru: {
   searchShort: 'Поиск работы...', register: 'Регистрация', menu: 'Меню',
@@ -480,12 +510,9 @@ const TRANSLATIONS = {
   loadingJobs: 'Загрузка...',
   footerDesc: 'Платформа для поиска и публикации работы по Казахстану.',
   navHome: 'Главная', navFavorites: 'Избранное', navAdd: 'Создать', navChat: 'Чат', navProfile: 'Профиль',
-  msgProfile: 'Страница профиля будет добавлена на следующем этапе.',
-  msgFavorites: 'Страница избранного будет добавлена на следующем этапе.',
-  msgMyjobs: 'Мои объявления будут добавлены на следующем этапе.',
   msgHelp: 'Страница помощи будет добавлена на следующем этапе.',
   msgContact: 'Страница контактов будет добавлена на следующем этапе.',
-  msgChat: 'Система чата будет добавлена на следующем этапе.',
+  msgChat: 'Чат пока работает через WhatsApp. Нажмите кнопку WhatsApp в объявлении.',
   authTitle: 'Вход / Регистрация',
   authSub: 'Введите номер телефона',
   authSubRegister: 'Вы новый пользователь. Введите имя',
@@ -526,7 +553,13 @@ const TRANSLATIONS = {
   favEmpty: 'Пока нет избранных объявлений. Нажмите на сердечко, чтобы добавить.',
   favAdded: 'Добавлено в избранное',
   favRemoved: 'Удалено из избранного',
-  favNeedLogin: 'Войдите, чтобы добавлять в избранное'
+  favNeedLogin: 'Войдите, чтобы добавлять в избранное',
+  myJobsTitle: 'Мои объявления',
+  myJobsSub: 'Ваши опубликованные объявления',
+  myJobsEmpty: 'Вы ещё не публиковали объявления.',
+  myJobsCountLabel: 'Объявления', favCountLabel: 'Избранное',
+  deleteBtn: 'Удалить', confirmDelete: 'Удалить это объявление?',
+  deleted: 'Объявление удалено'
  },
  en: {
   searchShort: 'Search jobs...', register: 'Sign up', menu: 'Menu',
@@ -548,12 +581,9 @@ const TRANSLATIONS = {
   loadingJobs: 'Loading...',
   footerDesc: 'Job search and posting platform across Kazakhstan.',
   navHome: 'Home', navFavorites: 'Favorites', navAdd: 'Add', navChat: 'Chat', navProfile: 'Profile',
-  msgProfile: 'Profile page will be added in the next stage.',
-  msgFavorites: 'Favorites page will be added in the next stage.',
-  msgMyjobs: 'My listings will be added in the next stage.',
   msgHelp: 'Help page will be added in the next stage.',
   msgContact: 'Contact page will be added in the next stage.',
-  msgChat: 'Chat system will be added in the next stage.',
+  msgChat: 'Chat works via WhatsApp for now. Tap the WhatsApp button on a listing.',
   authTitle: 'Login / Register',
   authSub: 'Enter your phone number',
   authSubRegister: 'You are a new user. Enter your name',
@@ -594,7 +624,13 @@ const TRANSLATIONS = {
   favEmpty: 'No favorites yet. Tap the heart to add.',
   favAdded: 'Added to favorites',
   favRemoved: 'Removed from favorites',
-  favNeedLogin: 'Log in to add favorites'
+  favNeedLogin: 'Log in to add favorites',
+  myJobsTitle: 'My listings',
+  myJobsSub: 'Your published listings',
+  myJobsEmpty: 'You have not published any listings yet.',
+  myJobsCountLabel: 'Listings', favCountLabel: 'Favorites',
+  deleteBtn: 'Delete', confirmDelete: 'Delete this listing?',
+  deleted: 'Listing deleted'
  }
 };
 
@@ -602,6 +638,7 @@ let currentLang = 'kk';
 let allJobs = [];
 let favoriteIds = [];
 let showOnlyFavorites = false;
+let myJobsCache = [];
 
 function t(key){
  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
@@ -678,7 +715,7 @@ function menuAction(action){
  closeMenu();
  if(action==='profile'){ showProfile(); return; }
  if(action==='favorites'){ bottomNav('favorites', document.querySelector('.bottom-nav button:nth-child(2)')); return; }
- if(action==='myjobs'){ alert(t('msgMyjobs')); return; }
+ if(action==='myjobs'){ openMyJobs(); return; }
  const map={help:'msgHelp',contact:'msgContact'};
  alert(t(map[action]||'msgHelp'));
 }
@@ -715,20 +752,16 @@ async function loadFavorites(){
 async function toggleFav(btn){
  const user = getAuthUser();
  if (!user) { openAuthModal(); return; }
-
  const jobEl = btn.closest('.job');
  const jobId = parseInt(jobEl.dataset.id);
  if (!jobId) return;
-
  const isActive = btn.classList.contains('active');
- // Оптимистік UI
  if (isActive) {
   favoriteIds = favoriteIds.filter(id => id !== jobId);
  } else {
   favoriteIds.push(jobId);
  }
  updateFavButtons();
-
  try {
   const res = await fetch('/api/favorites', {
    method: 'POST',
@@ -737,14 +770,12 @@ async function toggleFav(btn){
   });
   const data = await res.json();
   if (data.action === 'added') {
-   // OK
   } else if (data.action === 'removed') {
    favoriteIds = favoriteIds.filter(id => id !== jobId);
   }
   updateFavButtons();
   if (showOnlyFavorites) renderJobs(currentJobsView());
  } catch(e){
-  // Қайтару
   if (isActive) favoriteIds.push(jobId);
   else favoriteIds = favoriteIds.filter(id => id !== jobId);
   updateFavButtons();
@@ -786,7 +817,6 @@ async function loadJobs(){
 function renderJobs(jobs){
  const listEl = document.getElementById('jobList');
  const emptyEl = document.getElementById('empty');
-
  if (!jobs || jobs.length === 0) {
   listEl.innerHTML = '';
   emptyEl.textContent = showOnlyFavorites ? t('favEmpty') : t('emptyResult');
@@ -794,7 +824,6 @@ function renderJobs(jobs){
   return;
  }
  emptyEl.style.display = 'none';
-
  listEl.innerHTML = jobs.map(j => {
   const tagClass = 'TULPAR ' + (j.kind || '').toUpperCase();
   const workers = j.workers_needed || 1;
@@ -898,6 +927,80 @@ async function submitJob(){
  }
  btn.disabled = false;
  btn.innerHTML = '<span>' + t('publishBtn') + '</span>';
+}
+
+/* ===== MY JOBS ===== */
+async function openMyJobs(){
+ const user = getAuthUser();
+ if(!user){ openAuthModal(); return; }
+ document.getElementById('myJobsModal').classList.add('open');
+ document.body.style.overflow='hidden';
+ await loadMyJobs();
+}
+
+function closeMyJobsModal(){
+ document.getElementById('myJobsModal').classList.remove('open');
+ document.body.style.overflow='';
+}
+
+async function loadMyJobs(){
+ const user = getAuthUser();
+ if(!user) return;
+ const listEl = document.getElementById('myJobsList');
+ const emptyEl = document.getElementById('myJobsEmpty');
+ listEl.innerHTML = '<div class="loading">' + t('loadingJobs') + '</div>';
+ emptyEl.style.display='none';
+ try {
+  const res = await fetch('/api/my-jobs?phone=' + encodeURIComponent(user.phone));
+  const data = await res.json();
+  myJobsCache = data.jobs || [];
+  renderMyJobs();
+ } catch(e){
+  listEl.innerHTML = '<div class="loading">' + t('errNetwork') + '</div>';
+ }
+}
+
+function renderMyJobs(){
+ const listEl = document.getElementById('myJobsList');
+ const emptyEl = document.getElementById('myJobsEmpty');
+ if (!myJobsCache || myJobsCache.length === 0) {
+  listEl.innerHTML = '';
+  emptyEl.style.display = 'block';
+  return;
+ }
+ emptyEl.style.display = 'none';
+ listEl.innerHTML = myJobsCache.map(j => `
+  <div class="my-job-item">
+   <h4>${escapeHtml(j.title)}</h4>
+   <div class="meta">📍 ${escapeHtml(j.city)} • ${escapeHtml(j.salary)} • 👥 ${j.workers_needed}</div>
+   <div class="row">
+    <span style="font-size:12px;color:#7a8a80">${(j.kind||'').toUpperCase()}</span>
+    <button class="del-btn" onclick="deleteMyJob(${j.id})">${t('deleteBtn')}</button>
+   </div>
+  </div>
+ `).join('');
+}
+
+async function deleteMyJob(id){
+ if(!confirm(t('confirmDelete'))) return;
+ const user = getAuthUser();
+ if(!user) return;
+ try {
+  const res = await fetch('/api/my-jobs?id=' + id + '&phone=' + encodeURIComponent(user.phone), {
+   method: 'DELETE'
+  });
+  const data = await res.json();
+  if (data.action === 'deleted') {
+   myJobsCache = myJobsCache.filter(j => j.id !== id);
+   renderMyJobs();
+   await loadJobs();
+   alert(t('deleted'));
+  } else {
+   alert(data.error || t('errNetwork'));
+  }
+ } catch(e){
+  alert(t('errNetwork'));
+ }
 }
 
 /* ===== AUTH ===== */
@@ -1015,8 +1118,17 @@ function showProfile(){
  document.getElementById('profileRole').textContent = user.role === 'employer' ? t('roleEmployerShort') : t('roleSeekerShort');
  document.getElementById('profilePhone').textContent = user.phone || '—';
  document.getElementById('profileCity').textContent = user.city || '—';
+ document.getElementById('profileJobsCount').textContent = '...';
+ document.getElementById('profileFavCount').textContent = favoriteIds.length;
  document.getElementById('profileModal').classList.add('open');
  document.body.style.overflow = 'hidden';
+ // Жарнама санын жүктеу
+ fetch('/api/my-jobs?phone=' + encodeURIComponent(user.phone))
+  .then(r=>r.json())
+  .then(d=>{
+   document.getElementById('profileJobsCount').textContent = (d.jobs||[]).length;
+  })
+  .catch(()=>{ document.getElementById('profileJobsCount').textContent = '0'; });
 }
 
 function closeProfileModal(){
@@ -1038,6 +1150,7 @@ document.addEventListener('keydown',e=>{
   closeAuthModal();
   closeProfileModal();
   closeJobModal();
+  closeMyJobsModal();
  }
 });
 document.getElementById('keyword').addEventListener('keypress',e=>{ if(e.key==='Enter') searchJobs(); });
