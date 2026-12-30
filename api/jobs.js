@@ -1,0 +1,120 @@
+// api/jobs.js
+// Жұмыс жарнамалары: алу (GET) және қосу (POST)
+
+import { sql } from '../lib/db.js';
+
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  try {
+    // ===== GET /api/jobs =====
+    // Белсенді жарнамаларды қайтару
+    if (req.method === 'GET') {
+      const jobs = await sql`
+        SELECT
+          j.id, j.title, j.description, j.kind, j.city,
+          j.salary, j.workers_needed, j.contact_phone,
+          j.contact_whatsapp, j.created_at,
+          u.full_name AS employer_name
+        FROM jobs j
+        LEFT JOIN users u ON u.id = j.employer_id
+        WHERE j.is_active = TRUE
+        ORDER BY j.created_at DESC
+        LIMIT 100
+      `;
+      return res.status(200).json({ jobs });
+    }
+
+    // ===== POST /api/jobs =====
+    // Жаңа жарнама қосу
+    if (req.method === 'POST') {
+      const {
+        title, description, kind, city, salary,
+        workers_needed, contact_phone, contact_whatsapp,
+        employer_phone
+      } = req.body || {};
+
+      // Валидация
+      if (!title || title.trim().length < 3) {
+        return res.status(400).json({ error: 'Жұмыс атауын енгізіңіз' });
+      }
+      if (!kind || !['sağat','kelisim','koterme','mausym'].includes(kind)) {
+        return res.status(400).json({ error: 'Жұмыс түрін таңдаңыз' });
+      }
+      if (!city || city.trim().length < 2) {
+        return res.status(400).json({ error: 'Қаланы таңдаңыз' });
+      }
+      if (!salary || salary.trim().length < 1) {
+        return res.status(400).json({ error: 'Жалақыны енгізіңіз' });
+      }
+      if (!contact_phone || String(contact_phone).replace(/\D/g,'').length < 10) {
+        return res.status(400).json({ error: 'Байланыс телефонын енгізіңіз' });
+      }
+
+      const workers = Math.max(1, parseInt(workers_needed) || 1);
+
+      // Жұмыс берушіні табу (телефон бойынша)
+      let employerId = null;
+      if (employer_phone) {
+        const norm = normalizePhone(employer_phone);
+        if (norm) {
+          const found = await sql`
+            SELECT id FROM users WHERE phone = ${norm} LIMIT 1
+          `;
+          if (found.length > 0) employerId = found[0].id;
+        }
+      }
+
+      const inserted = await sql`
+        INSERT INTO jobs (
+          title, description, kind, city, salary,
+          workers_needed, contact_phone, contact_whatsapp,
+          employer_id, is_active, is_paid
+        )
+        VALUES (
+          ${title.trim()},
+          ${description ? description.trim() : null},
+          ${kind},
+          ${city.trim()},
+          ${salary.trim()},
+          ${workers},
+          ${String(contact_phone).trim()},
+          ${contact_whatsapp ? String(contact_whatsapp).trim() : null},
+          ${employerId},
+          TRUE,
+          FALSE
+        )
+        RETURNING *
+      `;
+
+      return res.status(201).json({ job: inserted[0] });
+    }
+
+    return res.status(405).json({ error: 'Method not allowed' });
+
+  } catch (error) {
+    console.error('jobs.js қатесі:', error);
+    return res.status(500).json({
+      error: 'Сервер қатесі',
+      details: error.message
+    });
+  }
+}
+
+function normalizePhone(p) {
+  if (!p) return '';
+  let digits = String(p).replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('8')) {
+    digits = '7' + digits.slice(1);
+  }
+  if (digits.length === 10 && !digits.startsWith('7')) {
+    digits = '7' + digits;
+  }
+  return digits.length >= 10 ? ('+' + digits) : '';
+}
