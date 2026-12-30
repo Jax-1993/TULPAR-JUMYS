@@ -1,0 +1,12 @@
+# Құпия кілттер — GitHub-қа ЖІБЕРІЛМЕЙДІ
+.env
+.env.local
+.env.production
+
+# Жүйелік файлдар
+node_modules/
+.DS_Store
+*.log
+
+# Vercel
+.vercel
