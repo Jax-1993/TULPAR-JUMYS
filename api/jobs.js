@@ -1,11 +1,13 @@
 // api/jobs.js
-// GET — белсенді жарнамалар
+// GET — белсенді жарнамаларды алу
 // POST — жаңа жарнама қосу
 // PATCH — бар жарнаманы жаңарту
+// Қауіпсіздік: бір пайдаланушыға максимум 10 белсенді жарнама
 
 import { sql } from '../lib/db.js';
 
 const MAX_ACTIVE_JOBS_PER_USER = 10;
+const ALLOWED_KINDS = ['sağat', 'kelisim', 'koterme', 'qurylys', 'mausym'];
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -15,7 +17,9 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   try {
-    // ===== GET =====
+    // =========================================================
+    // GET /api/jobs — белсенді жарнамалар
+    // =========================================================
     if (req.method === 'GET') {
       const jobs = await sql`
         SELECT
@@ -32,7 +36,9 @@ export default async function handler(req, res) {
       return res.status(200).json({ jobs });
     }
 
-    // ===== POST — жаңа жарнама =====
+    // =========================================================
+    // POST /api/jobs — жаңа жарнама қосу
+    // =========================================================
     if (req.method === 'POST') {
       const {
         title, description, kind, city, salary,
@@ -40,10 +46,11 @@ export default async function handler(req, res) {
         employer_phone
       } = req.body || {};
 
+      // --- Валидация ---
       if (!title || title.trim().length < 3) {
         return res.status(400).json({ error: 'Жұмыс атауын енгізіңіз' });
       }
-      if (!kind || !['sağat','kelisim','koterme','mausym'].includes(kind)) {
+      if (!kind || !ALLOWED_KINDS.includes(kind)) {
         return res.status(400).json({ error: 'Жұмыс түрін таңдаңыз' });
       }
       if (!city || city.trim().length < 2) {
@@ -58,6 +65,7 @@ export default async function handler(req, res) {
 
       const workers = Math.max(1, parseInt(workers_needed) || 1);
 
+      // --- Жұмыс берушіні табу ---
       let employerId = null;
       if (employer_phone) {
         const norm = normalizePhone(employer_phone);
@@ -69,7 +77,7 @@ export default async function handler(req, res) {
         }
       }
 
-      // 10 жарнама шегі
+      // --- 10 жарнама шегі ---
       if (employerId) {
         const countRes = await sql`
           SELECT COUNT(*)::int AS cnt
@@ -109,7 +117,9 @@ export default async function handler(req, res) {
       return res.status(201).json({ job: inserted[0] });
     }
 
-    // ===== PATCH — жарнаманы жаңарту =====
+    // =========================================================
+    // PATCH /api/jobs — жарнаманы жаңарту
+    // =========================================================
     if (req.method === 'PATCH') {
       const {
         id, title, description, kind, city, salary,
@@ -122,7 +132,7 @@ export default async function handler(req, res) {
       if (!title || title.trim().length < 3) {
         return res.status(400).json({ error: 'Жұмыс атауын енгізіңіз' });
       }
-      if (!kind || !['sağat','kelisim','koterme','mausym'].includes(kind)) {
+      if (!kind || !ALLOWED_KINDS.includes(kind)) {
         return res.status(400).json({ error: 'Жұмыс түрін таңдаңыз' });
       }
       if (!city || city.trim().length < 2) {
@@ -166,6 +176,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ job: updated[0] });
     }
 
+    // =========================================================
     return res.status(405).json({ error: 'Method not allowed' });
 
   } catch (error) {
