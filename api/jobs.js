@@ -1,20 +1,19 @@
 // api/jobs.js
 // Жұмыс жарнамалары: алу (GET) және қосу (POST)
+// Қауіпсіздік: бір пайдаланушыға максимум 10 белсенді жарнама
 
 import { sql } from '../lib/db.js';
+
+const MAX_ACTIVE_JOBS_PER_USER = 10;
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
+  if (req.method === 'OPTIONS') return res.status(200).end();
 
   try {
-    // ===== GET /api/jobs =====
-    // Белсенді жарнамаларды қайтару
     if (req.method === 'GET') {
       const jobs = await sql`
         SELECT
@@ -31,8 +30,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ jobs });
     }
 
-    // ===== POST /api/jobs =====
-    // Жаңа жарнама қосу
     if (req.method === 'POST') {
       const {
         title, description, kind, city, salary,
@@ -40,7 +37,6 @@ export default async function handler(req, res) {
         employer_phone
       } = req.body || {};
 
-      // Валидация
       if (!title || title.trim().length < 3) {
         return res.status(400).json({ error: 'Жұмыс атауын енгізіңіз' });
       }
@@ -59,7 +55,7 @@ export default async function handler(req, res) {
 
       const workers = Math.max(1, parseInt(workers_needed) || 1);
 
-      // Жұмыс берушіні табу (телефон бойынша)
+      // Жұмыс берушіні табу
       let employerId = null;
       if (employer_phone) {
         const norm = normalizePhone(employer_phone);
@@ -68,6 +64,22 @@ export default async function handler(req, res) {
             SELECT id FROM users WHERE phone = ${norm} LIMIT 1
           `;
           if (found.length > 0) employerId = found[0].id;
+        }
+      }
+
+      // ===== ҚАУІПСІЗДІК: 10 жарнама шегі =====
+      if (employerId) {
+        const countRes = await sql`
+          SELECT COUNT(*)::int AS cnt
+          FROM jobs
+          WHERE employer_id = ${employerId} AND is_active = TRUE
+        `;
+        const activeCount = countRes[0]?.cnt || 0;
+        if (activeCount >= MAX_ACTIVE_JOBS_PER_USER) {
+          return res.status(429).json({
+            error: `Сізде ${MAX_ACTIVE_JOBS_PER_USER} белсенді жарнама бар. Жаңасын қосу үшін ескісін өшіріңіз.`,
+            code: 'MAX_JOBS_REACHED'
+          });
         }
       }
 
@@ -100,21 +112,14 @@ export default async function handler(req, res) {
 
   } catch (error) {
     console.error('jobs.js қатесі:', error);
-    return res.status(500).json({
-      error: 'Сервер қатесі',
-      details: error.message
-    });
+    return res.status(500).json({ error: 'Сервер қатесі', details: error.message });
   }
 }
 
 function normalizePhone(p) {
   if (!p) return '';
   let digits = String(p).replace(/\D/g, '');
-  if (digits.length === 11 && digits.startsWith('8')) {
-    digits = '7' + digits.slice(1);
-  }
-  if (digits.length === 10 && !digits.startsWith('7')) {
-    digits = '7' + digits;
-  }
+  if (digits.length === 11 && digits.startsWith('8')) digits = '7' + digits.slice(1);
+  if (digits.length === 10 && !digits.startsWith('7')) digits = '7' + digits;
   return digits.length >= 10 ? ('+' + digits) : '';
 }
