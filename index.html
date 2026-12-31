@@ -134,9 +134,11 @@ footer strong{color:#e9b84c}
 .my-job-item{background:#f7faf8;border:1px solid #e2e8e3;border-radius:11px;padding:14px;margin-bottom:10px}
 .my-job-item h4{margin:0 0 6px;font-size:15px;color:#102b24}
 .my-job-item .meta{font-size:12px;color:#6d7a72;margin-bottom:8px}
-.my-job-item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.my-job-item .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .my-job-item .del-btn{background:#fde8e8;color:#c0392b;border:0;padding:8px 12px;border-radius:7px;font-weight:bold;font-size:12px}
 .my-job-item .del-btn:hover{background:#fbd5d5}
+.my-job-item .edit-btn{background:#e9f5ee;color:#17613e;border:0;padding:8px 12px;border-radius:7px;font-weight:bold;font-size:12px;margin-right:6px}
+.my-job-item .edit-btn:hover{background:#d5ecdc}
 
 @media(max-width:750px){
 .search{grid-template-columns:1fr 1fr}
@@ -389,12 +391,13 @@ footer strong{color:#e9b84c}
  </div>
 </div>
 
-<!-- ADD JOB MODAL -->
+<!-- ADD / EDIT JOB MODAL -->
 <div class="modal-overlay" id="jobModal">
  <div class="modal">
   <button class="modal-close" onclick="closeJobModal()">×</button>
-  <h2 data-i18n="addJobTitle">Жұмыс жариялау</h2>
-  <p class="sub" data-i18n="addJobSub">Жарнамаңызды толтырыңыз</p>
+  <h2 id="jobModalTitle" data-i18n="addJobTitle">Жұмыс жариялау</h2>
+  <p class="sub" id="jobModalSub" data-i18n="addJobSub">Жарнамаңызды толтырыңыз</p>
+  <input id="jobEditId" type="hidden" value="">
   <label data-i18n="jobTitleLabel">Жұмыс атауы *</label>
   <input id="jobTitle" type="text" placeholder="Мысалы: Қоймаға жүк түсірушілер">
   <label data-i18n="jobKindLabel">Жұмыс түрі *</label>
@@ -429,7 +432,7 @@ footer strong{color:#e9b84c}
   <label data-i18n="jobDescLabel">Сипаттама (міндетті емес)</label>
   <textarea id="jobDesc" placeholder="Жұмыс туралы толығырақ..."></textarea>
   <button class="btn-primary" id="jobBtn" onclick="submitJob()">
-   <span data-i18n="publishBtn">Жариялау</span>
+   <span id="jobBtnText" data-i18n="publishBtn">Жариялау</span>
   </button>
   <div class="error" id="jobError"></div>
  </div>
@@ -490,6 +493,9 @@ const TRANSLATIONS = {
   roleSeekerShort: 'Жұмыс іздеуші', roleEmployerShort: 'Жұмыс беруші',
   addJobTitle: 'Жұмыс жариялау',
   addJobSub: 'Жарнамаңызды толтырыңыз',
+  editJobTitle: 'Жарнаманы өңдеу',
+  editJobSub: 'Мәліметтерді жаңартыңыз',
+  saveBtn: 'Сақтау',
   jobTitleLabel: 'Жұмыс атауы *',
   jobKindLabel: 'Жұмыс түрі *',
   jobKindSelect: 'Таңдаңыз...',
@@ -502,6 +508,7 @@ const TRANSLATIONS = {
   jobDescLabel: 'Сипаттама (міндетті емес)',
   publishBtn: 'Жариялау',
   jobPublished: 'Жарнама сәтті жарияланды!',
+  jobUpdated: 'Жарнама сәтті жаңартылды!',
   errJobTitle: 'Жұмыс атауын енгізіңіз (кемінде 3 таңба)',
   errJobKind: 'Жұмыс түрін таңдаңыз',
   errJobCity: 'Қаланы таңдаңыз',
@@ -509,19 +516,16 @@ const TRANSLATIONS = {
   errJobPhone: 'Байланыс телефонын енгізіңіз',
   favoritesTitle: 'Таңдаулылар',
   favEmpty: 'Әзірге таңдаулы жарнамалар жоқ. Жүрекшені басып қосыңыз.',
-  favAdded: 'Таңдаулыға қосылды',
-  favRemoved: 'Таңдаулылардан өшірілді',
-  favNeedLogin: 'Таңдаулыға қосу үшін тіркеліңіз',
   myJobsTitle: 'Менің жарнамаларым',
   myJobsSub: 'Сіз жариялаған жарнамалар',
   myJobsEmpty: 'Сіз әлі жарнама жарияламадыңыз.',
   myJobsCountLabel: 'Жарнамаларым', favCountLabel: 'Таңдаулылар',
   deleteBtn: 'Өшіру', confirmDelete: 'Бұл жарнаманы өшіргіңіз келе ме?',
   deleted: 'Жарнама өшірілді',
+  editBtn: 'Өңдеу',
   editProfile: '✏️ Профильді өңдеу',
   editProfileTitle: 'Профильді өңдеу',
   editProfileSub: 'Мәліметтеріңізді жаңартыңыз',
-  saveBtn: 'Сақтау',
   profileSaved: 'Профиль сәтті жаңартылды!',
   errSave: 'Сақтау сәтсіз аяқталды',
   maxJobsReached: 'Сізде 10 белсенді жарнама бар. Жаңасын қосу үшін ескісін өшіріңіз.'
@@ -568,6 +572,9 @@ const TRANSLATIONS = {
   roleSeekerShort: 'Соискатель', roleEmployerShort: 'Работодатель',
   addJobTitle: 'Опубликовать работу',
   addJobSub: 'Заполните объявление',
+  editJobTitle: 'Редактировать объявление',
+  editJobSub: 'Обновите данные',
+  saveBtn: 'Сохранить',
   jobTitleLabel: 'Название работы *',
   jobKindLabel: 'Вид работы *',
   jobKindSelect: 'Выберите...',
@@ -580,6 +587,7 @@ const TRANSLATIONS = {
   jobDescLabel: 'Описание (необязательно)',
   publishBtn: 'Опубликовать',
   jobPublished: 'Объявление успешно опубликовано!',
+  jobUpdated: 'Объявление успешно обновлено!',
   errJobTitle: 'Введите название работы (минимум 3 символа)',
   errJobKind: 'Выберите вид работы',
   errJobCity: 'Выберите город',
@@ -587,19 +595,16 @@ const TRANSLATIONS = {
   errJobPhone: 'Введите контактный телефон',
   favoritesTitle: 'Избранные',
   favEmpty: 'Пока нет избранных объявлений. Нажмите на сердечко, чтобы добавить.',
-  favAdded: 'Добавлено в избранное',
-  favRemoved: 'Удалено из избранного',
-  favNeedLogin: 'Войдите, чтобы добавлять в избранное',
   myJobsTitle: 'Мои объявления',
   myJobsSub: 'Ваши опубликованные объявления',
   myJobsEmpty: 'Вы ещё не публиковали объявления.',
   myJobsCountLabel: 'Объявления', favCountLabel: 'Избранное',
   deleteBtn: 'Удалить', confirmDelete: 'Удалить это объявление?',
   deleted: 'Объявление удалено',
+  editBtn: 'Редактировать',
   editProfile: '✏️ Редактировать профиль',
   editProfileTitle: 'Редактировать профиль',
   editProfileSub: 'Обновите ваши данные',
-  saveBtn: 'Сохранить',
   profileSaved: 'Профиль успешно обновлён!',
   errSave: 'Не удалось сохранить',
   maxJobsReached: 'У вас 10 активных объявлений. Удалите старое, чтобы добавить новое.'
@@ -646,6 +651,9 @@ const TRANSLATIONS = {
   roleSeekerShort: 'Job seeker', roleEmployerShort: 'Employer',
   addJobTitle: 'Post a job',
   addJobSub: 'Fill in the listing',
+  editJobTitle: 'Edit listing',
+  editJobSub: 'Update details',
+  saveBtn: 'Save',
   jobTitleLabel: 'Job title *',
   jobKindLabel: 'Job type *',
   jobKindSelect: 'Select...',
@@ -658,6 +666,7 @@ const TRANSLATIONS = {
   jobDescLabel: 'Description (optional)',
   publishBtn: 'Publish',
   jobPublished: 'Job published successfully!',
+  jobUpdated: 'Listing updated!',
   errJobTitle: 'Enter a job title (min 3 chars)',
   errJobKind: 'Select a job type',
   errJobCity: 'Select a city',
@@ -665,19 +674,16 @@ const TRANSLATIONS = {
   errJobPhone: 'Enter a contact phone',
   favoritesTitle: 'Favorites',
   favEmpty: 'No favorites yet. Tap the heart to add.',
-  favAdded: 'Added to favorites',
-  favRemoved: 'Removed from favorites',
-  favNeedLogin: 'Log in to add favorites',
   myJobsTitle: 'My listings',
   myJobsSub: 'Your published listings',
   myJobsEmpty: 'You have not published any listings yet.',
   myJobsCountLabel: 'Listings', favCountLabel: 'Favorites',
   deleteBtn: 'Delete', confirmDelete: 'Delete this listing?',
   deleted: 'Listing deleted',
+  editBtn: 'Edit',
   editProfile: '✏️ Edit profile',
   editProfileTitle: 'Edit profile',
   editProfileSub: 'Update your details',
-  saveBtn: 'Save',
   profileSaved: 'Profile updated successfully!',
   errSave: 'Failed to save',
   maxJobsReached: 'You have 10 active listings. Delete an old one to add a new one.'
@@ -689,6 +695,7 @@ let allJobs = [];
 let favoriteIds = [];
 let showOnlyFavorites = false;
 let myJobsCache = [];
+let editingJobId = null;
 
 function t(key){
  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
@@ -707,6 +714,15 @@ function applyLang(lang){
  document.querySelectorAll('.lang-btn').forEach(b=>{
   b.classList.toggle('active', b.getAttribute('data-lang') === lang);
  });
+ // Job modal атауын жаңарту
+ if (editingJobId) {
+  const jt = document.getElementById('jobModalTitle');
+  const js = document.getElementById('jobModalSub');
+  const bt = document.getElementById('jobBtnText');
+  if(jt) jt.textContent = t('editJobTitle');
+  if(js) js.textContent = t('editJobSub');
+  if(bt) bt.textContent = t('saveBtn');
+ }
  renderJobs(currentJobsView());
  setTimeout(()=>{ if(typeof updateAuthUI === 'function') updateAuthUI(); }, 0);
 }
@@ -890,10 +906,15 @@ function escapeHtml(s){
  return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
 
-/* ===== ADD JOB ===== */
+/* ===== ADD / EDIT JOB ===== */
 function addJob(){
  const user = getAuthUser();
  if(!user){ openAuthModal(); return; }
+ editingJobId = null;
+ document.getElementById('jobEditId').value = '';
+ document.getElementById('jobModalTitle').textContent = t('addJobTitle');
+ document.getElementById('jobModalSub').textContent = t('addJobSub');
+ document.getElementById('jobBtnText').textContent = t('publishBtn');
  document.getElementById('jobModal').classList.add('open');
  document.body.style.overflow='hidden';
  document.getElementById('jobTitle').value='';
@@ -907,9 +928,38 @@ function addJob(){
  document.getElementById('jobError').classList.remove('show');
 }
 
+async function editJob(id){
+ const user = getAuthUser();
+ if(!user) return;
+ try {
+  const res = await fetch('/api/my-jobs?id=' + id + '&phone=' + encodeURIComponent(user.phone));
+  const data = await res.json();
+  if (!data.job) { alert(t('errNetwork')); return; }
+  const j = data.job;
+  editingJobId = j.id;
+  closeMyJobsModal();
+  document.getElementById('jobEditId').value = j.id;
+  document.getElementById('jobModalTitle').textContent = t('editJobTitle');
+  document.getElementById('jobModalSub').textContent = t('editJobSub');
+  document.getElementById('jobBtnText').textContent = t('saveBtn');
+  document.getElementById('jobTitle').value = j.title || '';
+  document.getElementById('jobKind').value = j.kind || '';
+  document.getElementById('jobCity').value = j.city || '';
+  document.getElementById('jobSalary').value = j.salary || '';
+  document.getElementById('jobWorkers').value = j.workers_needed || 1;
+  document.getElementById('jobPhone').value = j.contact_phone || '';
+  document.getElementById('jobWhatsapp').value = j.contact_whatsapp || '';
+  document.getElementById('jobDesc').value = j.description || '';
+  document.getElementById('jobError').classList.remove('show');
+  document.getElementById('jobModal').classList.add('open');
+  document.body.style.overflow='hidden';
+ } catch(e){ alert(t('errNetwork')); }
+}
+
 function closeJobModal(){
  document.getElementById('jobModal').classList.remove('open');
  document.body.style.overflow='';
+ editingJobId = null;
 }
 
 async function submitJob(){
@@ -929,30 +979,32 @@ async function submitJob(){
  if (!salary) { errEl.textContent = t('errJobSalary'); errEl.classList.add('show'); return; }
  if (!phone || phone.replace(/\D/g,'').length < 10) { errEl.textContent = t('errJobPhone'); errEl.classList.add('show'); return; }
  const btn = document.getElementById('jobBtn');
+ const btnText = document.getElementById('jobBtnText');
  btn.disabled = true;
- btn.innerHTML = '...';
+ btnText.textContent = '...';
  try {
   const user = getAuthUser();
+  const isEdit = !!editingJobId;
+  const method = isEdit ? 'PATCH' : 'POST';
+  const body = {
+   title, description: desc, kind, city, salary,
+   workers_needed: workers, contact_phone: phone,
+   contact_whatsapp: whatsapp || phone,
+   employer_phone: user ? user.phone : null
+  };
+  if (isEdit) body.id = editingJobId;
   const res = await fetch('/api/jobs', {
-   method: 'POST', headers: { 'Content-Type': 'application/json' },
-   body: JSON.stringify({
-    title, description: desc, kind, city, salary,
-    workers_needed: workers, contact_phone: phone,
-    contact_whatsapp: whatsapp || phone,
-    employer_phone: user ? user.phone : null
-   })
+   method, headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(body)
   });
   const data = await res.json();
   if (data.job) {
    closeJobModal();
    await loadJobs();
-   alert(t('jobPublished'));
+   alert(isEdit ? t('jobUpdated') : t('jobPublished'));
   } else {
-   if (data.code === 'MAX_JOBS_REACHED') {
-    errEl.textContent = t('maxJobsReached');
-   } else {
-    errEl.textContent = data.error || t('errNetwork');
-   }
+   if (data.code === 'MAX_JOBS_REACHED') errEl.textContent = t('maxJobsReached');
+   else errEl.textContent = data.error || t('errNetwork');
    errEl.classList.add('show');
   }
  } catch(e){
@@ -960,7 +1012,7 @@ async function submitJob(){
   errEl.classList.add('show');
  }
  btn.disabled = false;
- btn.innerHTML = '<span>' + t('publishBtn') + '</span>';
+ btnText.textContent = editingJobId ? t('saveBtn') : t('publishBtn');
 }
 
 /* ===== MY JOBS ===== */
@@ -1009,7 +1061,10 @@ function renderMyJobs(){
    <div class="meta">📍 ${escapeHtml(j.city)} • ${escapeHtml(j.salary)} • 👥 ${j.workers_needed}</div>
    <div class="row">
     <span style="font-size:12px;color:#7a8a80">${(j.kind||'').toUpperCase()}</span>
-    <button class="del-btn" onclick="deleteMyJob(${j.id})">${t('deleteBtn')}</button>
+    <div>
+     <button class="edit-btn" onclick="editJob(${j.id})">${t('editBtn')}</button>
+     <button class="del-btn" onclick="deleteMyJob(${j.id})">${t('deleteBtn')}</button>
+    </div>
    </div>
   </div>
  `).join('');
