@@ -1,6 +1,7 @@
 // api/jobs.js
-// Жұмыс жарнамалары: алу (GET) және қосу (POST)
-// Қауіпсіздік: бір пайдаланушыға максимум 10 белсенді жарнама
+// GET — белсенді жарнамалар
+// POST — жаңа жарнама қосу
+// PATCH — бар жарнаманы жаңарту
 
 import { sql } from '../lib/db.js';
 
@@ -8,12 +9,13 @@ const MAX_ACTIVE_JOBS_PER_USER = 10;
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   try {
+    // ===== GET =====
     if (req.method === 'GET') {
       const jobs = await sql`
         SELECT
@@ -30,6 +32,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ jobs });
     }
 
+    // ===== POST — жаңа жарнама =====
     if (req.method === 'POST') {
       const {
         title, description, kind, city, salary,
@@ -55,7 +58,6 @@ export default async function handler(req, res) {
 
       const workers = Math.max(1, parseInt(workers_needed) || 1);
 
-      // Жұмыс берушіні табу
       let employerId = null;
       if (employer_phone) {
         const norm = normalizePhone(employer_phone);
@@ -67,7 +69,7 @@ export default async function handler(req, res) {
         }
       }
 
-      // ===== ҚАУІПСІЗДІК: 10 жарнама шегі =====
+      // 10 жарнама шегі
       if (employerId) {
         const countRes = await sql`
           SELECT COUNT(*)::int AS cnt
@@ -104,8 +106,64 @@ export default async function handler(req, res) {
         )
         RETURNING *
       `;
-
       return res.status(201).json({ job: inserted[0] });
+    }
+
+    // ===== PATCH — жарнаманы жаңарту =====
+    if (req.method === 'PATCH') {
+      const {
+        id, title, description, kind, city, salary,
+        workers_needed, contact_phone, contact_whatsapp,
+        employer_phone
+      } = req.body || {};
+
+      const jobId = parseInt(id);
+      if (!jobId) return res.status(400).json({ error: 'id қажет' });
+      if (!title || title.trim().length < 3) {
+        return res.status(400).json({ error: 'Жұмыс атауын енгізіңіз' });
+      }
+      if (!kind || !['sağat','kelisim','koterme','mausym'].includes(kind)) {
+        return res.status(400).json({ error: 'Жұмыс түрін таңдаңыз' });
+      }
+      if (!city || city.trim().length < 2) {
+        return res.status(400).json({ error: 'Қаланы таңдаңыз' });
+      }
+      if (!salary || salary.trim().length < 1) {
+        return res.status(400).json({ error: 'Жалақыны енгізіңіз' });
+      }
+      if (!contact_phone || String(contact_phone).replace(/\D/g,'').length < 10) {
+        return res.status(400).json({ error: 'Байланыс телефонын енгізіңіз' });
+      }
+
+      const phone = normalizePhone(employer_phone);
+      if (!phone) return res.status(400).json({ error: 'Тіркелу қажет' });
+
+      const user = await sql`
+        SELECT id FROM users WHERE phone = ${phone} LIMIT 1
+      `;
+      if (user.length === 0) return res.status(404).json({ error: 'Пайдаланушы табылмады' });
+
+      const workers = Math.max(1, parseInt(workers_needed) || 1);
+
+      const updated = await sql`
+        UPDATE jobs
+        SET title = ${title.trim()},
+            description = ${description ? description.trim() : null},
+            kind = ${kind},
+            city = ${city.trim()},
+            salary = ${salary.trim()},
+            workers_needed = ${workers},
+            contact_phone = ${String(contact_phone).trim()},
+            contact_whatsapp = ${contact_whatsapp ? String(contact_whatsapp).trim() : null}
+        WHERE id = ${jobId} AND employer_id = ${user[0].id}
+        RETURNING *
+      `;
+
+      if (updated.length === 0) {
+        return res.status(403).json({ error: 'Бұл жарнаманы өңдеуге құқығыңыз жоқ' });
+      }
+
+      return res.status(200).json({ job: updated[0] });
     }
 
     return res.status(405).json({ error: 'Method not allowed' });
