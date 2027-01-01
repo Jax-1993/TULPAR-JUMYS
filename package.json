@@ -4,6 +4,7 @@
   "description": "Қазақстан бойынша жұмыс іздеу және жариялау платформасы",
   "private": true,
   "dependencies": {
-    "@neondatabase/serverless": "^0.10.4"
+    "@neondatabase/serverless": "^0.10.4",
+    "cloudinary": "^2.5.1"
   }
 }
