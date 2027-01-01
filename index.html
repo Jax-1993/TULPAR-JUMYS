@@ -65,7 +65,10 @@ header{background:linear-gradient(135deg,var(--green-900) 0%,var(--green-800) 60
 .hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
 .hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;font-weight:900;letter-spacing:-.5px}
 .hero p{color:#cfe0d6;font-size:17px;line-height:1.55;max-width:620px}
-.search{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;margin-top:28px;background:white;padding:12px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+
+/* SEARCH — толық еніне созылады */
+.search{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:28px;background:white;padding:12px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.search button{grid-column:1/-1;width:100%}
 input,select{width:100%;padding:14px;border:1px solid #dce3de;border-radius:10px;font-size:15px;background:white;color:var(--text);transition:.2s}
 input:focus,select:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(38,118,79,.12)}
 input::placeholder{color:#9aa8a0}
@@ -73,7 +76,9 @@ button{cursor:pointer}
 .search button,.primary{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%);color:var(--green-900);border:0;padding:14px 22px;border-radius:10px;font-weight:800;font-size:15px;transition:.25s;box-shadow:0 3px 12px rgba(233,184,76,.35)}
 .search button:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(233,184,76,.5)}
 .search-hint{color:#b8cfc2;font-size:13px;margin-top:10px;text-align:center}
-.map-all-btn{margin-top:14px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);color:white;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:.25s;backdrop-filter:blur(4px)}
+
+/* MAP ALL BTN — толық еніне созылады */
+.map-all-btn{margin-top:14px;width:100%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);color:white;padding:14px 20px;border-radius:11px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.25s;backdrop-filter:blur(4px)}
 .map-all-btn:hover{background:var(--gold);color:var(--green-900);border-color:var(--gold);transform:translateY(-2px)}
 
 main{max-width:1100px;margin:40px auto;padding:0 18px}
@@ -212,23 +217,20 @@ footer strong{color:var(--gold)}
 .allmap-filters select,.allmap-filters input{padding:10px 12px;font-size:14px}
 .allmap-body{position:relative;flex:1;min-height:0}
 #allJobsMap{width:100%;height:100%;min-height:420px}
-.allmap-count{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;color:var(--green-700);box-shadow:var(--shadow-md);z-index:500;white-space:nowrap}
-.allmap-legend{position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,.95);padding:10px 14px;border-radius:10px;font-size:11px;box-shadow:var(--shadow-md);z-index:500;line-height:1.6}
-.allmap-legend span{display:block;font-weight:600}
-.allmap-empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:20px 24px;border-radius:12px;text-align:center;color:var(--muted);box-shadow:var(--shadow-md);font-size:14px;z-index:500}
-.map-popup{font-family:'Inter',Arial,sans-serif;min-width:220px}
+
+/* Popup — тек карточка */
+.map-popup{font-family:'Inter',Arial,sans-serif;min-width:220px;max-width:280px}
 .map-popup h4{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--green-900)}
-.map-popup .mp-salary{font-size:16px;font-weight:900;color:var(--green-700);margin-bottom:6px}
-.map-popup .mp-info{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.map-popup .mp-salary{font-size:17px;font-weight:900;color:var(--green-700);margin-bottom:8px}
+.map-popup .mp-info{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px}
 .map-popup .mp-btns{display:flex;gap:6px;flex-wrap:wrap}
-.map-popup .mp-btn{background:var(--green-700);color:white;border:0;padding:8px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.map-popup .mp-btn{background:var(--green-700);color:white;border:0;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
 .map-popup .mp-btn.wa{background:#25D366}
 .map-popup .mp-btn:hover{opacity:.9}
 
 @media(max-width:900px){.categories{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:750px){
  .search{grid-template-columns:1fr 1fr}
- .search button{grid-column:span 2}
  .categories{grid-template-columns:repeat(3,1fr);gap:10px}
  .category{padding:16px 8px}
  .category h3{font-size:13px}
@@ -244,7 +246,6 @@ footer strong{color:var(--gold)}
 }
 @media(max-width:420px){
  .search{grid-template-columns:1fr}
- .search button{grid-column:auto}
  .logo{font-size:17px}
  .nav-right button{padding:8px 9px;font-size:11px}
  .search-btn{padding:8px 10px}
@@ -614,16 +615,7 @@ footer strong{color:var(--gold)}
    </select>
   </div>
   <div class="allmap-body">
-   <div class="allmap-count" id="allMapCount">0</div>
    <div id="allJobsMap"></div>
-   <div class="allmap-legend">
-    <span>⏱️ Сағаттық</span>
-    <span>🤝 Келісімді</span>
-    <span>📦 Көтерме</span>
-    <span>🏗️ Құрылыс</span>
-    <span>🌾 Маусымдық</span>
-   </div>
-   <div class="allmap-empty" id="allMapEmpty" style="display:none" data-i18n="mapNoJobs">Картада жұмыс жоқ. Сүзгілерді өзгертіңіз.</div>
   </div>
  </div>
 </div>
@@ -651,7 +643,6 @@ const TRANSLATIONS = {
   mapViewAll: 'Картадан көру',
   allJobsMapTitle: 'Картадағы жұмыстар',
   allJobsMapSub: 'Барлық жарнамалар бір картада',
-  mapNoJobs: 'Картада жұмыс жоқ. Сүзгілерді өзгертіңіз.',
   emptyResult: 'Бұл іздеу бойынша әзірге жұмыс табылмады.',
   loadingJobs: 'Жүктелуде...',
   footerDesc: 'Қазақстан бойынша жұмыс іздеу және жұмыс жариялау платформасы.',
@@ -717,7 +708,6 @@ const TRANSLATIONS = {
   mapViewAll: 'Посмотреть на карте',
   allJobsMapTitle: 'Работы на карте',
   allJobsMapSub: 'Все объявления на одной карте',
-  mapNoJobs: 'На карте нет работ. Измените фильтры.',
   emptyResult: 'По этому запросу пока ничего не найдено.',
   loadingJobs: 'Загрузка...',
   footerDesc: 'Платформа для поиска и публикации работы по Казахстану.',
@@ -783,7 +773,6 @@ const TRANSLATIONS = {
   mapViewAll: 'View on map',
   allJobsMapTitle: 'Jobs on map',
   allJobsMapSub: 'All listings on one map',
-  mapNoJobs: 'No jobs on map. Change filters.',
   emptyResult: 'No jobs found for this search.',
   loadingJobs: 'Loading...',
   footerDesc: 'Job search and posting platform across Kazakhstan.',
@@ -1026,9 +1015,6 @@ function renderAllMapMarkers(){
   }
   return true;
  });
-
- document.getElementById('allMapCount').textContent = filtered.length;
- document.getElementById('allMapEmpty').style.display = filtered.length ? 'none' : 'block';
 
  filtered.forEach(j => {
   const color = KIND_COLORS[j.kind] || '#17613e';
