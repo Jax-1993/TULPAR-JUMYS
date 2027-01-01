@@ -488,7 +488,7 @@ footer strong{color:var(--gold)}
   <label data-i18n="jobWhatsappLabel">WhatsApp (міндетті емес)</label>
   <input id="jobWhatsapp" type="tel" placeholder="Бос қалдырсаңыз — телефонмен бірдей">
 
-  <!-- ФОТО ЖҮКТЕУ -->
+  <!-- ФОТО -->
   <label data-i18n="jobPhotoLabel">Фото (міндетті емес)</label>
   <div class="photo-upload" onclick="document.getElementById('jobPhotoInput').click()">
    <span class="pu-icon">📷</span>
@@ -785,6 +785,10 @@ let myJobsCache = [];
 let editingJobId = null;
 let uploadingPhoto = false;
 
+/* Cloudinary баптаулары */
+const CLOUDINARY_CLOUD_NAME = 'ufuaqany';
+const CLOUDINARY_UPLOAD_PRESET = 'tulpar_jobs';
+
 function t(key){
  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
 }
@@ -998,43 +1002,48 @@ function escapeHtml(s){
 }
 
 /* ===== PHOTO UPLOAD ===== */
-function onPhotoSelected(event){
+async function onPhotoSelected(event){
  const file = event.target.files && event.target.files[0];
  if(!file) return;
  if(!file.type.startsWith('image/')){ alert(t('photoError')); return; }
  if(file.size > 5 * 1024 * 1024){ alert('Сурет 5 MB-тан үлкен'); return; }
+
  const reader = new FileReader();
- reader.onload = async (e)=>{
-  const dataUrl = e.target.result;
-  // preview
-  document.getElementById('photoPreviewImg').src = dataUrl;
+ reader.onload = (e)=>{
+  document.getElementById('photoPreviewImg').src = e.target.result;
   document.getElementById('photoPreview').style.display = 'block';
-  // upload
-  uploadingPhoto = true;
-  const puText = document.querySelector('.photo-upload .pu-text');
-  const oldText = puText.textContent;
-  puText.textContent = t('photoUploading');
-  try {
-   const res = await fetch('/api/upload', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ image: dataUrl })
-   });
-   const data = await res.json();
-   if(data.url){
-    document.getElementById('jobImageUrl').value = data.url;
-    document.getElementById('photoPreviewImg').src = data.url;
-   } else {
-    alert(t('photoError'));
-    removePhoto();
-   }
-  } catch(err){
+ };
+ reader.readAsDataURL(file);
+
+ uploadingPhoto = true;
+ const puText = document.querySelector('.photo-upload .pu-text');
+ const oldText = puText.textContent;
+ puText.textContent = t('photoUploading');
+
+ try {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+  const res = await fetch('https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD_NAME + '/image/upload', {
+   method: 'POST',
+   body: formData
+  });
+  const data = await res.json();
+
+  if(data.secure_url){
+   document.getElementById('jobImageUrl').value = data.secure_url;
+   document.getElementById('photoPreviewImg').src = data.secure_url;
+  } else {
    alert(t('photoError'));
    removePhoto();
   }
-  uploadingPhoto = false;
-  puText.textContent = oldText;
- };
- reader.readAsDataURL(file);
+ } catch(err){
+  alert(t('photoError'));
+  removePhoto();
+ }
+ uploadingPhoto = false;
+ puText.textContent = oldText;
 }
 
 function removePhoto(){
