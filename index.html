@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -108,6 +109,8 @@ main{max-width:1100px;margin:40px auto;padding:0 18px}
 .contact:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(23,97,62,.3)}
 .whatsapp{background:linear-gradient(135deg,#25D366,#1ebe5b)}
 .whatsapp:hover{box-shadow:0 4px 14px rgba(37,211,102,.4)}
+.map-btn{margin-top:14px;background:#fff;border:1.5px solid var(--green-500);color:var(--green-700);padding:10px 15px;border-radius:9px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:.2s}
+.map-btn:hover{background:var(--green-100);transform:translateY(-2px)}
 .empty{display:none;padding:30px;background:white;border-radius:var(--radius);text-align:center;color:var(--muted);box-shadow:var(--shadow-sm)}
 .loading{padding:30px;text-align:center;color:var(--muted)}
 
@@ -135,7 +138,7 @@ footer strong{color:var(--gold)}
 @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .modal h2{margin:0 0 6px;color:var(--green-800);font-size:22px;font-weight:800}
 .modal p.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
-.modal-close{position:absolute;top:12px;right:12px;background:transparent;border:0;font-size:24px;cursor:pointer;color:var(--text);width:36px;height:36px;border-radius:50%;transition:.2s}
+.modal-close{position:absolute;top:12px;right:12px;background:transparent;border:0;font-size:24px;cursor:pointer;color:var(--text);width:36px;height:36px;border-radius:50%;transition:.2s;z-index:10}
 .modal-close:hover{background:#f5f7f5}
 .modal label{display:block;font-size:13px;color:#4a5a52;font-weight:700;margin:12px 0 5px}
 .modal input,.modal select,.modal textarea{width:100%;padding:13px;border:1px solid #dce3de;border-radius:10px;font-size:15px;background:white;color:var(--text)}
@@ -185,6 +188,21 @@ footer strong{color:var(--gold)}
 .photo-preview{position:relative;margin-top:10px;border-radius:12px;overflow:hidden}
 .photo-preview img{width:100%;max-height:200px;object-fit:cover;display:block}
 .photo-remove{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:white;border:0;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+
+/* MAP */
+.map-picker-wrap{position:relative}
+#mapPicker{width:100%;height:220px;border-radius:12px;border:1px solid #dce3de;margin-top:6px}
+.map-search-row{display:flex;gap:8px;margin-top:6px}
+.map-search-row input{flex:1}
+.map-search-row button{background:var(--green-700);color:white;border:0;padding:0 14px;border-radius:10px;font-weight:700;font-size:13px;white-space:nowrap}
+.map-search-row button:hover{background:var(--green-600)}
+.map-address-display{font-size:12px;color:var(--muted);margin-top:6px;min-height:16px}
+.map-clear-btn{background:#f5f7f5;color:#666;border:1px solid #dce3de;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600;margin-top:6px}
+.map-clear-btn:hover{background:#fde8e8;color:#c0392b;border-color:#fbd5d5}
+
+#jobMapModal .modal{max-width:560px}
+#jobMap{width:100%;height:360px;border-radius:12px;margin-top:12px}
+.map-info{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
 
 @media(max-width:900px){.categories{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:750px){
@@ -501,6 +519,19 @@ footer strong{color:var(--gold)}
   </div>
   <input id="jobImageUrl" type="hidden" value="">
 
+  <!-- MAP PICKER -->
+  <label data-i18n="jobLocationLabel">Жұмыс орны (картадан таңдаңыз) — міндетті емес</label>
+  <div class="map-search-row">
+   <input id="mapSearchInput" type="text" placeholder="Мекенжай жазыңыз (мыс: Абай 10, Алматы)">
+   <button type="button" onclick="searchMapAddress()">🔍</button>
+  </div>
+  <div id="mapPicker"></div>
+  <div class="map-address-display" id="mapAddressDisplay"></div>
+  <input id="jobLat" type="hidden" value="">
+  <input id="jobLng" type="hidden" value="">
+  <input id="jobAddress" type="hidden" value="">
+  <button type="button" class="map-clear-btn" onclick="clearMapPoint()">Орынды тазалау</button>
+
   <label data-i18n="jobDescLabel">Сипаттама (міндетті емес)</label>
   <textarea id="jobDesc" placeholder="Жұмыс туралы толығырақ..."></textarea>
   <button class="btn-primary" id="jobBtn" onclick="submitJob()">
@@ -521,6 +552,18 @@ footer strong{color:var(--gold)}
  </div>
 </div>
 
+<!-- JOB MAP VIEW MODAL -->
+<div class="modal-overlay" id="jobMapModal">
+ <div class="modal">
+  <button class="modal-close" onclick="closeJobMap()">×</button>
+  <h2 id="jobMapTitle">Жұмыс орны</h2>
+  <p class="sub" id="jobMapAddress"></p>
+  <div id="jobMap"></div>
+  <div class="map-info" id="jobMapCoords"></div>
+ </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const TRANSLATIONS = {
  kk: {
@@ -539,73 +582,52 @@ const TRANSLATIONS = {
   directions: 'Жұмыс бағыттары', addJob: '＋ Жұмыс жариялау', searchJobs: 'Жұмыс іздеу',
   jobAds: 'Жұмыс жарнамалары',
   workersNeed: 'адам керек', workersNeed1: '1 адам керек',
-  contactBtn: 'Байланысу', whatsappBtn: 'WhatsApp',
+  contactBtn: 'Байланысу', whatsappBtn: 'WhatsApp', mapBtn: '📍 Картада',
   emptyResult: 'Бұл іздеу бойынша әзірге жұмыс табылмады.',
   loadingJobs: 'Жүктелуде...',
   footerDesc: 'Қазақстан бойынша жұмыс іздеу және жұмыс жариялау платформасы.',
   navHome: 'Басты бет', navFavorites: 'Таңдаулы', navAdd: 'Қосу', navChat: 'Чат', navProfile: 'Профиль',
   msgHelp: 'Көмек беті келесі кезеңде қосылады.',
   msgContact: 'Байланыс беті келесі кезеңде қосылады.',
-  msgChat: 'Чат жүйесі әзірге WhatsApp арқылы жүзеге асады. Жарнамадағы WhatsApp батырмасын басыңыз.',
-  authTitle: 'Кіру / Тіркелу',
-  authSub: 'Телефон нөміріңізді енгізіңіз',
+  msgChat: 'Чат жүйесі әзірге WhatsApp арқылы жүзеге асады.',
+  authTitle: 'Кіру / Тіркелу', authSub: 'Телефон нөміріңізді енгізіңіз',
   authSubRegister: 'Сіз жаңа пайдаланушысыз. Аты-жөніңізді енгізіңіз',
-  phoneLabel: 'Телефон нөмірі',
-  continueBtn: 'Жалғастыру',
-  nameLabel: 'Аты-жөніңіз',
-  cityLabel: 'Қалаңыз',
-  roleLabel: 'Сіз кімсіз?',
-  roleSeeker: 'Жұмыс іздеуші',
-  roleEmployer: 'Жұмыс беруші',
-  registerBtn: 'Тіркелу',
+  phoneLabel: 'Телефон нөмірі', continueBtn: 'Жалғастыру',
+  nameLabel: 'Аты-жөніңіз', cityLabel: 'Қалаңыз', roleLabel: 'Сіз кімсіз?',
+  roleSeeker: 'Жұмыс іздеуші', roleEmployer: 'Жұмыс беруші', registerBtn: 'Тіркелу',
   authHint: 'Телефон нөміріңіз — сіздің аккаунтыңыз. Бір нөмір = бір аккаунт.',
-  errPhone: 'Телефон нөмірін дұрыс енгізіңіз',
-  errName: 'Аты-жөніңізді енгізіңіз',
+  errPhone: 'Телефон нөмірін дұрыс енгізіңіз', errName: 'Аты-жөніңізді енгізіңіз',
   errNetwork: 'Желі қатесі. Қайталап көріңіз.',
   logoutBtn: 'Шығу', closeBtn: 'Жабу',
   roleSeekerShort: 'Жұмыс іздеуші', roleEmployerShort: 'Жұмыс беруші',
-  addJobTitle: 'Жұмыс жариялау',
-  addJobSub: 'Жарнамаңызды толтырыңыз',
-  editJobTitle: 'Жарнаманы өңдеу',
-  editJobSub: 'Мәліметтерді жаңартыңыз',
-  saveBtn: 'Сақтау',
-  jobTitleLabel: 'Жұмыс атауы *',
-  jobKindLabel: 'Жұмыс түрі *',
-  jobKindSelect: 'Таңдаңыз...',
-  jobCityLabel: 'Қала *',
-  jobCitySelect: 'Таңдаңыз...',
-  jobSalaryLabel: 'Жалақы *',
-  jobWorkersLabel: 'Адам саны *',
-  jobPhoneLabel: 'Байланыс телефоны *',
-  jobWhatsappLabel: 'WhatsApp (міндетті емес)',
-  jobPhotoLabel: 'Фото (міндетті емес)',
-  photoUploadText: 'Фото таңдау үшін басыңыз',
-  photoUploading: 'Жүктелуде...',
-  photoError: 'Суретті жүктеу сәтсіз',
-  jobDescLabel: 'Сипаттама (міндетті емес)',
-  publishBtn: 'Жариялау',
-  jobPublished: 'Жарнама сәтті жарияланды!',
-  jobUpdated: 'Жарнама сәтті жаңартылды!',
+  addJobTitle: 'Жұмыс жариялау', addJobSub: 'Жарнамаңызды толтырыңыз',
+  editJobTitle: 'Жарнаманы өңдеу', editJobSub: 'Мәліметтерді жаңартыңыз', saveBtn: 'Сақтау',
+  jobTitleLabel: 'Жұмыс атауы *', jobKindLabel: 'Жұмыс түрі *', jobKindSelect: 'Таңдаңыз...',
+  jobCityLabel: 'Қала *', jobCitySelect: 'Таңдаңыз...',
+  jobSalaryLabel: 'Жалақы *', jobWorkersLabel: 'Адам саны *',
+  jobPhoneLabel: 'Байланыс телефоны *', jobWhatsappLabel: 'WhatsApp (міндетті емес)',
+  jobPhotoLabel: 'Фото (міндетті емес)', photoUploadText: 'Фото таңдау үшін басыңыз',
+  photoUploading: 'Жүктелуде...', photoError: 'Суретті жүктеу сәтсіз',
+  jobLocationLabel: 'Жұмыс орны (картадан таңдаңыз) — міндетті емес',
+  jobDescLabel: 'Сипаттама (міндетті емес)', publishBtn: 'Жариялау',
+  jobPublished: 'Жарнама сәтті жарияланды!', jobUpdated: 'Жарнама сәтті жаңартылды!',
   errJobTitle: 'Жұмыс атауын енгізіңіз (кемінде 3 таңба)',
-  errJobKind: 'Жұмыс түрін таңдаңыз',
-  errJobCity: 'Қаланы таңдаңыз',
-  errJobSalary: 'Жалақыны енгізіңіз',
-  errJobPhone: 'Байланыс телефонын енгізіңіз',
+  errJobKind: 'Жұмыс түрін таңдаңыз', errJobCity: 'Қаланы таңдаңыз',
+  errJobSalary: 'Жалақыны енгізіңіз', errJobPhone: 'Байланыс телефонын енгізіңіз',
   favoritesTitle: 'Таңдаулылар',
   favEmpty: 'Әзірге таңдаулы жарнамалар жоқ. Жүрекшені басып қосыңыз.',
-  myJobsTitle: 'Менің жарнамаларым',
-  myJobsSub: 'Сіз жариялаған жарнамалар',
+  myJobsTitle: 'Менің жарнамаларым', myJobsSub: 'Сіз жариялаған жарнамалар',
   myJobsEmpty: 'Сіз әлі жарнама жарияламадыңыз.',
   myJobsCountLabel: 'Жарнамаларым', favCountLabel: 'Таңдаулылар',
-  deleteBtn: 'Өшіру', confirmDelete: 'Бұл жарнаманы өшіргіңіз келе ме?',
-  deleted: 'Жарнама өшірілді',
+  deleteBtn: 'Өшіру', confirmDelete: 'Бұл жарнаманы өшіргіңіз келе ме?', deleted: 'Жарнама өшірілді',
   editBtn: 'Өңдеу',
-  editProfile: '✏️ Профильді өңдеу',
-  editProfileTitle: 'Профильді өңдеу',
+  editProfile: '✏️ Профильді өңдеу', editProfileTitle: 'Профильді өңдеу',
   editProfileSub: 'Мәліметтеріңізді жаңартыңыз',
-  profileSaved: 'Профиль сәтті жаңартылды!',
-  errSave: 'Сақтау сәтсіз аяқталды',
-  maxJobsReached: 'Сізде 10 белсенді жарнама бар. Жаңасын қосу үшін ескісін өшіріңіз.'
+  profileSaved: 'Профиль сәтті жаңартылды!', errSave: 'Сақтау сәтсіз аяқталды',
+  maxJobsReached: 'Сізде 10 белсенді жарнама бар. Жаңасын қосу үшін ескісін өшіріңіз.',
+  mapSearchNotFound: 'Мекенжай табылмады', mapSearchError: 'Іздеу қатесі',
+  mapPointSet: 'Орын таңдалды', mapPointCleared: 'Орын тазаланды',
+  jobMapTitle: 'Жұмыс орны'
  },
  ru: {
   searchShort: 'Поиск работы...', register: 'Регистрация', menu: 'Меню',
@@ -623,73 +645,52 @@ const TRANSLATIONS = {
   directions: 'Направления работы', addJob: '＋ Опубликовать работу', searchJobs: 'Искать работу',
   jobAds: 'Объявления о работе',
   workersNeed: 'человек нужно', workersNeed1: 'нужен 1 человек',
-  contactBtn: 'Связаться', whatsappBtn: 'WhatsApp',
+  contactBtn: 'Связаться', whatsappBtn: 'WhatsApp', mapBtn: '📍 На карте',
   emptyResult: 'По этому запросу пока ничего не найдено.',
   loadingJobs: 'Загрузка...',
   footerDesc: 'Платформа для поиска и публикации работы по Казахстану.',
   navHome: 'Главная', navFavorites: 'Избранное', navAdd: 'Создать', navChat: 'Чат', navProfile: 'Профиль',
   msgHelp: 'Страница помощи будет добавлена на следующем этапе.',
   msgContact: 'Страница контактов будет добавлена на следующем этапе.',
-  msgChat: 'Чат пока работает через WhatsApp. Нажмите кнопку WhatsApp в объявлении.',
-  authTitle: 'Вход / Регистрация',
-  authSub: 'Введите номер телефона',
+  msgChat: 'Чат пока работает через WhatsApp.',
+  authTitle: 'Вход / Регистрация', authSub: 'Введите номер телефона',
   authSubRegister: 'Вы новый пользователь. Введите имя',
-  phoneLabel: 'Номер телефона',
-  continueBtn: 'Продолжить',
-  nameLabel: 'Имя и фамилия',
-  cityLabel: 'Ваш город',
-  roleLabel: 'Кто вы?',
-  roleSeeker: 'Соискатель',
-  roleEmployer: 'Работодатель',
-  registerBtn: 'Зарегистрироваться',
+  phoneLabel: 'Номер телефона', continueBtn: 'Продолжить',
+  nameLabel: 'Имя и фамилия', cityLabel: 'Ваш город', roleLabel: 'Кто вы?',
+  roleSeeker: 'Соискатель', roleEmployer: 'Работодатель', registerBtn: 'Зарегистрироваться',
   authHint: 'Номер телефона — это ваш аккаунт. Один номер = один аккаунт.',
-  errPhone: 'Введите корректный номер телефона',
-  errName: 'Введите имя',
+  errPhone: 'Введите корректный номер телефона', errName: 'Введите имя',
   errNetwork: 'Ошибка сети. Попробуйте снова.',
   logoutBtn: 'Выйти', closeBtn: 'Закрыть',
   roleSeekerShort: 'Соискатель', roleEmployerShort: 'Работодатель',
-  addJobTitle: 'Опубликовать работу',
-  addJobSub: 'Заполните объявление',
-  editJobTitle: 'Редактировать объявление',
-  editJobSub: 'Обновите данные',
-  saveBtn: 'Сохранить',
-  jobTitleLabel: 'Название работы *',
-  jobKindLabel: 'Вид работы *',
-  jobKindSelect: 'Выберите...',
-  jobCityLabel: 'Город *',
-  jobCitySelect: 'Выберите...',
-  jobSalaryLabel: 'Зарплата *',
-  jobWorkersLabel: 'Кол-во людей *',
-  jobPhoneLabel: 'Контактный телефон *',
-  jobWhatsappLabel: 'WhatsApp (необязательно)',
-  jobPhotoLabel: 'Фото (необязательно)',
-  photoUploadText: 'Нажмите чтобы выбрать фото',
-  photoUploading: 'Загрузка...',
-  photoError: 'Не удалось загрузить фото',
-  jobDescLabel: 'Описание (необязательно)',
-  publishBtn: 'Опубликовать',
-  jobPublished: 'Объявление успешно опубликовано!',
-  jobUpdated: 'Объявление успешно обновлено!',
+  addJobTitle: 'Опубликовать работу', addJobSub: 'Заполните объявление',
+  editJobTitle: 'Редактировать объявление', editJobSub: 'Обновите данные', saveBtn: 'Сохранить',
+  jobTitleLabel: 'Название работы *', jobKindLabel: 'Вид работы *', jobKindSelect: 'Выберите...',
+  jobCityLabel: 'Город *', jobCitySelect: 'Выберите...',
+  jobSalaryLabel: 'Зарплата *', jobWorkersLabel: 'Кол-во людей *',
+  jobPhoneLabel: 'Контактный телефон *', jobWhatsappLabel: 'WhatsApp (необязательно)',
+  jobPhotoLabel: 'Фото (необязательно)', photoUploadText: 'Нажмите чтобы выбрать фото',
+  photoUploading: 'Загрузка...', photoError: 'Не удалось загрузить фото',
+  jobLocationLabel: 'Место работы (выберите на карте) — необязательно',
+  jobDescLabel: 'Описание (необязательно)', publishBtn: 'Опубликовать',
+  jobPublished: 'Объявление успешно опубликовано!', jobUpdated: 'Объявление успешно обновлено!',
   errJobTitle: 'Введите название работы (минимум 3 символа)',
-  errJobKind: 'Выберите вид работы',
-  errJobCity: 'Выберите город',
-  errJobSalary: 'Введите зарплату',
-  errJobPhone: 'Введите контактный телефон',
+  errJobKind: 'Выберите вид работы', errJobCity: 'Выберите город',
+  errJobSalary: 'Введите зарплату', errJobPhone: 'Введите контактный телефон',
   favoritesTitle: 'Избранные',
   favEmpty: 'Пока нет избранных объявлений. Нажмите на сердечко, чтобы добавить.',
-  myJobsTitle: 'Мои объявления',
-  myJobsSub: 'Ваши опубликованные объявления',
+  myJobsTitle: 'Мои объявления', myJobsSub: 'Ваши опубликованные объявления',
   myJobsEmpty: 'Вы ещё не публиковали объявления.',
   myJobsCountLabel: 'Объявления', favCountLabel: 'Избранное',
-  deleteBtn: 'Удалить', confirmDelete: 'Удалить это объявление?',
-  deleted: 'Объявление удалено',
+  deleteBtn: 'Удалить', confirmDelete: 'Удалить это объявление?', deleted: 'Объявление удалено',
   editBtn: 'Редактировать',
-  editProfile: '✏️ Редактировать профиль',
-  editProfileTitle: 'Редактировать профиль',
+  editProfile: '✏️ Редактировать профиль', editProfileTitle: 'Редактировать профиль',
   editProfileSub: 'Обновите ваши данные',
-  profileSaved: 'Профиль успешно обновлён!',
-  errSave: 'Не удалось сохранить',
-  maxJobsReached: 'У вас 10 активных объявлений. Удалите старое, чтобы добавить новое.'
+  profileSaved: 'Профиль успешно обновлён!', errSave: 'Не удалось сохранить',
+  maxJobsReached: 'У вас 10 активных объявлений. Удалите старое, чтобы добавить новое.',
+  mapSearchNotFound: 'Адрес не найден', mapSearchError: 'Ошибка поиска',
+  mapPointSet: 'Место выбрано', mapPointCleared: 'Место очищено',
+  jobMapTitle: 'Место работы'
  },
  en: {
   searchShort: 'Search jobs...', register: 'Sign up', menu: 'Menu',
@@ -707,73 +708,52 @@ const TRANSLATIONS = {
   directions: 'Job directions', addJob: '＋ Post a job', searchJobs: 'Search jobs',
   jobAds: 'Job listings',
   workersNeed: 'people needed', workersNeed1: '1 person needed',
-  contactBtn: 'Contact', whatsappBtn: 'WhatsApp',
+  contactBtn: 'Contact', whatsappBtn: 'WhatsApp', mapBtn: '📍 On map',
   emptyResult: 'No jobs found for this search.',
   loadingJobs: 'Loading...',
   footerDesc: 'Job search and posting platform across Kazakhstan.',
   navHome: 'Home', navFavorites: 'Favorites', navAdd: 'Add', navChat: 'Chat', navProfile: 'Profile',
   msgHelp: 'Help page will be added in the next stage.',
   msgContact: 'Contact page will be added in the next stage.',
-  msgChat: 'Chat works via WhatsApp for now. Tap the WhatsApp button on a listing.',
-  authTitle: 'Login / Register',
-  authSub: 'Enter your phone number',
+  msgChat: 'Chat works via WhatsApp for now.',
+  authTitle: 'Login / Register', authSub: 'Enter your phone number',
   authSubRegister: 'You are a new user. Enter your name',
-  phoneLabel: 'Phone number',
-  continueBtn: 'Continue',
-  nameLabel: 'Full name',
-  cityLabel: 'Your city',
-  roleLabel: 'Who are you?',
-  roleSeeker: 'Job seeker',
-  roleEmployer: 'Employer',
-  registerBtn: 'Register',
+  phoneLabel: 'Phone number', continueBtn: 'Continue',
+  nameLabel: 'Full name', cityLabel: 'Your city', roleLabel: 'Who are you?',
+  roleSeeker: 'Job seeker', roleEmployer: 'Employer', registerBtn: 'Register',
   authHint: 'Your phone number is your account. One number = one account.',
-  errPhone: 'Enter a valid phone number',
-  errName: 'Enter your name',
+  errPhone: 'Enter a valid phone number', errName: 'Enter your name',
   errNetwork: 'Network error. Try again.',
   logoutBtn: 'Log out', closeBtn: 'Close',
   roleSeekerShort: 'Job seeker', roleEmployerShort: 'Employer',
-  addJobTitle: 'Post a job',
-  addJobSub: 'Fill in the listing',
-  editJobTitle: 'Edit listing',
-  editJobSub: 'Update details',
-  saveBtn: 'Save',
-  jobTitleLabel: 'Job title *',
-  jobKindLabel: 'Job type *',
-  jobKindSelect: 'Select...',
-  jobCityLabel: 'City *',
-  jobCitySelect: 'Select...',
-  jobSalaryLabel: 'Salary *',
-  jobWorkersLabel: 'Workers needed *',
-  jobPhoneLabel: 'Contact phone *',
-  jobWhatsappLabel: 'WhatsApp (optional)',
-  jobPhotoLabel: 'Photo (optional)',
-  photoUploadText: 'Tap to choose a photo',
-  photoUploading: 'Uploading...',
-  photoError: 'Failed to upload photo',
-  jobDescLabel: 'Description (optional)',
-  publishBtn: 'Publish',
-  jobPublished: 'Job published successfully!',
-  jobUpdated: 'Listing updated!',
+  addJobTitle: 'Post a job', addJobSub: 'Fill in the listing',
+  editJobTitle: 'Edit listing', editJobSub: 'Update details', saveBtn: 'Save',
+  jobTitleLabel: 'Job title *', jobKindLabel: 'Job type *', jobKindSelect: 'Select...',
+  jobCityLabel: 'City *', jobCitySelect: 'Select...',
+  jobSalaryLabel: 'Salary *', jobWorkersLabel: 'Workers needed *',
+  jobPhoneLabel: 'Contact phone *', jobWhatsappLabel: 'WhatsApp (optional)',
+  jobPhotoLabel: 'Photo (optional)', photoUploadText: 'Tap to choose a photo',
+  photoUploading: 'Uploading...', photoError: 'Failed to upload photo',
+  jobLocationLabel: 'Job location (pick on map) — optional',
+  jobDescLabel: 'Description (optional)', publishBtn: 'Publish',
+  jobPublished: 'Job published successfully!', jobUpdated: 'Listing updated!',
   errJobTitle: 'Enter a job title (min 3 chars)',
-  errJobKind: 'Select a job type',
-  errJobCity: 'Select a city',
-  errJobSalary: 'Enter a salary',
-  errJobPhone: 'Enter a contact phone',
+  errJobKind: 'Select a job type', errJobCity: 'Select a city',
+  errJobSalary: 'Enter a salary', errJobPhone: 'Enter a contact phone',
   favoritesTitle: 'Favorites',
   favEmpty: 'No favorites yet. Tap the heart to add.',
-  myJobsTitle: 'My listings',
-  myJobsSub: 'Your published listings',
+  myJobsTitle: 'My listings', myJobsSub: 'Your published listings',
   myJobsEmpty: 'You have not published any listings yet.',
   myJobsCountLabel: 'Listings', favCountLabel: 'Favorites',
-  deleteBtn: 'Delete', confirmDelete: 'Delete this listing?',
-  deleted: 'Listing deleted',
+  deleteBtn: 'Delete', confirmDelete: 'Delete this listing?', deleted: 'Listing deleted',
   editBtn: 'Edit',
-  editProfile: '✏️ Edit profile',
-  editProfileTitle: 'Edit profile',
+  editProfile: '✏️ Edit profile', editProfileTitle: 'Edit profile',
   editProfileSub: 'Update your details',
-  profileSaved: 'Profile updated successfully!',
-  errSave: 'Failed to save',
-  maxJobsReached: 'You have 10 active listings. Delete an old one to add a new one.'
+  profileSaved: 'Profile updated successfully!', errSave: 'Failed to save',
+  maxJobsReached: 'You have 10 active listings. Delete an old one to add a new one.',
+  mapSearchNotFound: 'Address not found', mapSearchError: 'Search error',
+  mapPointSet: 'Location selected', mapPointCleared: 'Location cleared',
+  jobMapTitle: 'Job location'
  }
 };
 
@@ -785,7 +765,6 @@ let myJobsCache = [];
 let editingJobId = null;
 let uploadingPhoto = false;
 
-/* Cloudinary баптаулары */
 const CLOUDINARY_CLOUD_NAME = 'ufuaqany';
 const CLOUDINARY_UPLOAD_PRESET = 'tulpar_jobs';
 
@@ -820,6 +799,110 @@ function applyLang(lang){
 
 function setLang(lang){ applyLang(lang); }
 
+/* ===== LEAFLET MAPS ===== */
+let pickerMap = null;
+let pickerMarker = null;
+let jobMapInstance = null;
+
+function initPickerMap(){
+ if (pickerMap) return;
+ pickerMap = L.map('mapPicker').setView([48.0196, 66.9237], 5);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '© OpenStreetMap'
+ }).addTo(pickerMap);
+
+ pickerMap.on('click', function(e){
+  setMapPoint(e.latlng.lat, e.latlng.lng, null);
+ });
+}
+
+function setMapPoint(lat, lng, address){
+ if (!pickerMap) initPickerMap();
+ if (pickerMarker) pickerMap.removeLayer(pickerMarker);
+ pickerMarker = L.marker([lat, lng]).addTo(pickerMap);
+ pickerMap.setView([lat, lng], 15);
+
+ document.getElementById('jobLat').value = lat;
+ document.getElementById('jobLng').value = lng;
+
+ if (address) {
+  document.getElementById('jobAddress').value = address;
+  document.getElementById('mapAddressDisplay').textContent = '📍 ' + address;
+ } else {
+  // Reverse geocoding
+  document.getElementById('mapAddressDisplay').textContent = '📍 ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
+  reverseGeocode(lat, lng);
+ }
+}
+
+async function reverseGeocode(lat, lng){
+ try {
+  const res = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=kk,ru');
+  const data = await res.json();
+  if (data && data.display_name) {
+   document.getElementById('jobAddress').value = data.display_name;
+   document.getElementById('mapAddressDisplay').textContent = '📍 ' + data.display_name;
+  }
+ } catch(e){}
+}
+
+function clearMapPoint(){
+ if (pickerMarker && pickerMap) {
+  pickerMap.removeLayer(pickerMarker);
+  pickerMarker = null;
+ }
+ document.getElementById('jobLat').value = '';
+ document.getElementById('jobLng').value = '';
+ document.getElementById('jobAddress').value = '';
+ document.getElementById('mapAddressDisplay').textContent = '';
+}
+
+async function searchMapAddress(){
+ const q = document.getElementById('mapSearchInput').value.trim();
+ if (!q) return;
+ try {
+  const res = await fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(q) + '&limit=1&accept-language=kk,ru');
+  const data = await res.json();
+  if (data && data.length > 0) {
+   const r = data[0];
+   setMapPoint(parseFloat(r.lat), parseFloat(r.lon), r.display_name);
+  } else {
+   alert(t('mapSearchNotFound'));
+  }
+ } catch(e){
+  alert(t('mapSearchError'));
+ }
+}
+
+function openJobMap(lat, lng, address, title){
+ document.getElementById('jobMapModal').classList.add('open');
+ document.body.style.overflow = 'hidden';
+ document.getElementById('jobMapTitle').textContent = title || t('jobMapTitle');
+ document.getElementById('jobMapAddress').textContent = address || '';
+ document.getElementById('jobMapCoords').textContent = lat.toFixed(5) + ', ' + lng.toFixed(5);
+
+ setTimeout(()=>{
+  if (jobMapInstance) {
+   jobMapInstance.remove();
+   jobMapInstance = null;
+  }
+  jobMapInstance = L.map('jobMap').setView([lat, lng], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+   maxZoom: 19,
+   attribution: '© OpenStreetMap'
+  }).addTo(jobMapInstance);
+  L.marker([lat, lng]).addTo(jobMapInstance);
+  setTimeout(()=>{ jobMapInstance.invalidateSize(); }, 200);
+ }, 100);
+}
+
+function closeJobMap(){
+ document.getElementById('jobMapModal').classList.remove('open');
+ document.body.style.overflow = '';
+}
+
+/* ===== SEARCH ===== */
 function focusSearch(){
  const box=document.getElementById('searchBox');
  box.scrollIntoView({behavior:'smooth',block:'center'});
@@ -974,6 +1057,8 @@ function renderJobs(jobs){
   const desc = j.description ? '<div class="job-desc">' + escapeHtml(j.description) + '</div>' : '';
   const isFav = favoriteIds.includes(j.id);
   const img = j.image_url ? `<img class="job-image" src="${escapeHtml(j.image_url)}" alt="${escapeHtml(j.title)}" loading="lazy">` : '';
+  const hasCoords = j.lat && j.lng;
+  const mapBtn = hasCoords ? `<button class="map-btn" onclick="openJobMap(${j.lat}, ${j.lng}, '${escapeHtml(j.address || j.city)}', '${escapeHtml(j.title)}')">${t('mapBtn')}</button>` : '';
   return `
    <article class="job" data-id="${j.id}" data-kind="${j.kind}" data-city="${escapeHtml(j.city)}">
     <button class="fav ${isFav ? 'active' : ''}" onclick="toggleFav(this)">${isFav ? '♥' : '♡'}</button>
@@ -983,7 +1068,7 @@ function renderJobs(jobs){
      <h3>${escapeHtml(j.title)}</h3>
      <div class="salary">${escapeHtml(j.salary)}</div>
      <div class="info">
-      📍 ${escapeHtml(j.city)}<br>
+      📍 ${escapeHtml(j.city)}${j.address ? ' • ' + escapeHtml(j.address.substring(0,50)) + (j.address.length > 50 ? '...' : '') : ''}<br>
       👥 ${workersText}
      </div>
      ${desc}
@@ -991,6 +1076,7 @@ function renderJobs(jobs){
       <a href="${telLink}" class="contact" style="text-decoration:none;display:inline-block">${t('contactBtn')}</a>
       ${wa ? `<a href="${waLink}" target="_blank" rel="noopener" class="contact whatsapp" style="text-decoration:none;display:inline-block">${t('whatsappBtn')}</a>` : ''}
      </div>
+     ${mapBtn ? `<div>${mapBtn}</div>` : ''}
     </div>
    </article>
   `;
@@ -1024,13 +1110,10 @@ async function onPhotoSelected(event){
   const formData = new FormData();
   formData.append('file', file);
   formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-
   const res = await fetch('https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD_NAME + '/image/upload', {
-   method: 'POST',
-   body: formData
+   method: 'POST', body: formData
   });
   const data = await res.json();
-
   if(data.secure_url){
    document.getElementById('jobImageUrl').value = data.secure_url;
    document.getElementById('photoPreviewImg').src = data.secure_url;
@@ -1073,7 +1156,14 @@ function addJob(){
  document.getElementById('jobWhatsapp').value='';
  document.getElementById('jobDesc').value='';
  document.getElementById('jobError').classList.remove('show');
+ document.getElementById('mapSearchInput').value='';
  removePhoto();
+ clearMapPoint();
+
+ setTimeout(()=>{
+  if (!pickerMap) initPickerMap();
+  setTimeout(()=>{ pickerMap.invalidateSize(); }, 200);
+ }, 300);
 }
 
 async function editJob(id){
@@ -1108,6 +1198,19 @@ async function editJob(id){
   document.getElementById('jobError').classList.remove('show');
   document.getElementById('jobModal').classList.add('open');
   document.body.style.overflow='hidden';
+
+  setTimeout(()=>{
+   if (!pickerMap) initPickerMap();
+   setTimeout(()=>{
+    pickerMap.invalidateSize();
+    if (j.lat && j.lng) {
+     setMapPoint(j.lat, j.lng, j.address);
+    } else {
+     clearMapPoint();
+    }
+   }, 200);
+  }, 300);
+
  } catch(e){ alert(t('errNetwork')); }
 }
 
@@ -1128,6 +1231,9 @@ async function submitJob(){
  const whatsapp = document.getElementById('jobWhatsapp').value.trim();
  const desc = document.getElementById('jobDesc').value.trim();
  const image_url = document.getElementById('jobImageUrl').value.trim();
+ const lat = document.getElementById('jobLat').value;
+ const lng = document.getElementById('jobLng').value;
+ const address = document.getElementById('jobAddress').value;
  const errEl = document.getElementById('jobError');
  errEl.classList.remove('show');
  if (!title || title.length < 3) { errEl.textContent = t('errJobTitle'); errEl.classList.add('show'); return; }
@@ -1148,7 +1254,10 @@ async function submitJob(){
    workers_needed: workers, contact_phone: phone,
    contact_whatsapp: whatsapp || phone,
    employer_phone: user ? user.phone : null,
-   image_url: image_url || null
+   image_url: image_url || null,
+   lat: lat ? parseFloat(lat) : null,
+   lng: lng ? parseFloat(lng) : null,
+   address: address || null
   };
   if (isEdit) body.id = editingJobId;
   const res = await fetch('/api/jobs', {
@@ -1445,6 +1554,7 @@ document.addEventListener('keydown',e=>{
   closeEditProfile();
   closeJobModal();
   closeMyJobsModal();
+  closeJobMap();
  }
 });
 document.getElementById('keyword').addEventListener('keypress',e=>{ if(e.key==='Enter') searchJobs(); });
