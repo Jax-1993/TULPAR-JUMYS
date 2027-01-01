@@ -17,15 +17,13 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   try {
-    // =========================================================
-    // GET /api/jobs — белсенді жарнамалар
-    // =========================================================
+    // ===== GET =====
     if (req.method === 'GET') {
       const jobs = await sql`
         SELECT
           j.id, j.title, j.description, j.kind, j.city,
           j.salary, j.workers_needed, j.contact_phone,
-          j.contact_whatsapp, j.created_at,
+          j.contact_whatsapp, j.image_url, j.created_at,
           u.full_name AS employer_name
         FROM jobs j
         LEFT JOIN users u ON u.id = j.employer_id
@@ -36,17 +34,14 @@ export default async function handler(req, res) {
       return res.status(200).json({ jobs });
     }
 
-    // =========================================================
-    // POST /api/jobs — жаңа жарнама қосу
-    // =========================================================
+    // ===== POST — жаңа жарнама =====
     if (req.method === 'POST') {
       const {
         title, description, kind, city, salary,
         workers_needed, contact_phone, contact_whatsapp,
-        employer_phone
+        employer_phone, image_url
       } = req.body || {};
 
-      // --- Валидация ---
       if (!title || title.trim().length < 3) {
         return res.status(400).json({ error: 'Жұмыс атауын енгізіңіз' });
       }
@@ -65,7 +60,6 @@ export default async function handler(req, res) {
 
       const workers = Math.max(1, parseInt(workers_needed) || 1);
 
-      // --- Жұмыс берушіні табу ---
       let employerId = null;
       if (employer_phone) {
         const norm = normalizePhone(employer_phone);
@@ -77,7 +71,6 @@ export default async function handler(req, res) {
         }
       }
 
-      // --- 10 жарнама шегі ---
       if (employerId) {
         const countRes = await sql`
           SELECT COUNT(*)::int AS cnt
@@ -97,7 +90,7 @@ export default async function handler(req, res) {
         INSERT INTO jobs (
           title, description, kind, city, salary,
           workers_needed, contact_phone, contact_whatsapp,
-          employer_id, is_active, is_paid
+          image_url, employer_id, is_active, is_paid
         )
         VALUES (
           ${title.trim()},
@@ -108,6 +101,7 @@ export default async function handler(req, res) {
           ${workers},
           ${String(contact_phone).trim()},
           ${contact_whatsapp ? String(contact_whatsapp).trim() : null},
+          ${image_url ? String(image_url).trim() : null},
           ${employerId},
           TRUE,
           FALSE
@@ -117,14 +111,12 @@ export default async function handler(req, res) {
       return res.status(201).json({ job: inserted[0] });
     }
 
-    // =========================================================
-    // PATCH /api/jobs — жарнаманы жаңарту
-    // =========================================================
+    // ===== PATCH — жарнаманы жаңарту =====
     if (req.method === 'PATCH') {
       const {
         id, title, description, kind, city, salary,
         workers_needed, contact_phone, contact_whatsapp,
-        employer_phone
+        employer_phone, image_url
       } = req.body || {};
 
       const jobId = parseInt(id);
@@ -164,7 +156,8 @@ export default async function handler(req, res) {
             salary = ${salary.trim()},
             workers_needed = ${workers},
             contact_phone = ${String(contact_phone).trim()},
-            contact_whatsapp = ${contact_whatsapp ? String(contact_whatsapp).trim() : null}
+            contact_whatsapp = ${contact_whatsapp ? String(contact_whatsapp).trim() : null},
+            image_url = ${image_url ? String(image_url).trim() : null}
         WHERE id = ${jobId} AND employer_id = ${user[0].id}
         RETURNING *
       `;
@@ -176,7 +169,6 @@ export default async function handler(req, res) {
       return res.status(200).json({ job: updated[0] });
     }
 
-    // =========================================================
     return res.status(405).json({ error: 'Method not allowed' });
 
   } catch (error) {
