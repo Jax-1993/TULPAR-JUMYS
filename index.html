@@ -73,6 +73,8 @@ button{cursor:pointer}
 .search button,.primary{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%);color:var(--green-900);border:0;padding:14px 22px;border-radius:10px;font-weight:800;font-size:15px;transition:.25s;box-shadow:0 3px 12px rgba(233,184,76,.35)}
 .search button:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(233,184,76,.5)}
 .search-hint{color:#b8cfc2;font-size:13px;margin-top:10px;text-align:center}
+.map-all-btn{margin-top:14px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);color:white;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:.25s;backdrop-filter:blur(4px)}
+.map-all-btn:hover{background:var(--gold);color:var(--green-900);border-color:var(--gold);transform:translateY(-2px)}
 
 main{max-width:1100px;margin:40px auto;padding:0 18px}
 .section-title{font-size:23px;margin:0 0 20px;font-weight:800;color:var(--green-800);display:flex;align-items:center;gap:10px}
@@ -179,7 +181,6 @@ footer strong{color:var(--gold)}
 .my-job-item .edit-btn{background:#e9f5ee;color:var(--green-700);border:0;padding:8px 12px;border-radius:8px;font-weight:700;font-size:12px;margin-right:6px;transition:.2s}
 .my-job-item .edit-btn:hover{background:#d5ecdc}
 
-/* PHOTO UPLOAD */
 .photo-upload{border:2px dashed #dce3de;border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:.2s;background:#fafcfb}
 .photo-upload:hover{border-color:var(--green-500);background:var(--green-100)}
 .photo-upload input{display:none}
@@ -189,8 +190,6 @@ footer strong{color:var(--gold)}
 .photo-preview img{width:100%;max-height:200px;object-fit:cover;display:block}
 .photo-remove{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:white;border:0;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
 
-/* MAP */
-.map-picker-wrap{position:relative}
 #mapPicker{width:100%;height:220px;border-radius:12px;border:1px solid #dce3de;margin-top:6px}
 .map-search-row{display:flex;gap:8px;margin-top:6px}
 .map-search-row input{flex:1}
@@ -203,6 +202,28 @@ footer strong{color:var(--gold)}
 #jobMapModal .modal{max-width:560px}
 #jobMap{width:100%;height:360px;border-radius:12px;margin-top:12px}
 .map-info{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* ===== ALL JOBS MAP MODAL ===== */
+#allJobsMapModal .modal{max-width:1100px;width:100%;padding:0;overflow:hidden;max-height:95vh;display:flex;flex-direction:column}
+.allmap-header{padding:18px 24px 14px;border-bottom:1px solid var(--border);position:relative;flex-shrink:0}
+.allmap-header h2{margin:0 0 4px;font-size:20px}
+.allmap-header p{margin:0;font-size:13px;color:var(--muted)}
+.allmap-filters{padding:12px 24px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex-shrink:0}
+.allmap-filters select,.allmap-filters input{padding:10px 12px;font-size:14px}
+.allmap-body{position:relative;flex:1;min-height:0}
+#allJobsMap{width:100%;height:100%;min-height:420px}
+.allmap-count{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;color:var(--green-700);box-shadow:var(--shadow-md);z-index:500;white-space:nowrap}
+.allmap-legend{position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,.95);padding:10px 14px;border-radius:10px;font-size:11px;box-shadow:var(--shadow-md);z-index:500;line-height:1.6}
+.allmap-legend span{display:block;font-weight:600}
+.allmap-empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:20px 24px;border-radius:12px;text-align:center;color:var(--muted);box-shadow:var(--shadow-md);font-size:14px;z-index:500}
+.map-popup{font-family:'Inter',Arial,sans-serif;min-width:220px}
+.map-popup h4{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--green-900)}
+.map-popup .mp-salary{font-size:16px;font-weight:900;color:var(--green-700);margin-bottom:6px}
+.map-popup .mp-info{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.map-popup .mp-btns{display:flex;gap:6px;flex-wrap:wrap}
+.map-popup .mp-btn{background:var(--green-700);color:white;border:0;padding:8px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.map-popup .mp-btn.wa{background:#25D366}
+.map-popup .mp-btn:hover{opacity:.9}
 
 @media(max-width:900px){.categories{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:750px){
@@ -217,6 +238,9 @@ footer strong{color:var(--gold)}
  .search-btn{max-width:none;font-size:13px;padding:9px 12px}
  .logo{font-size:19px}
  .nav-right button{padding:9px 11px;font-size:12px}
+ .allmap-filters{grid-template-columns:1fr}
+ #allJobsMap{min-height:360px}
+ #allJobsMapModal .modal{max-height:100vh;border-radius:0;height:100vh}
 }
 @media(max-width:420px){
  .search{grid-template-columns:1fr}
@@ -291,6 +315,9 @@ footer strong{color:var(--gold)}
    <button data-i18n="searchBtn" onclick="searchJobs()">🔍 Іздеу</button>
   </div>
   <div class="search-hint" data-i18n="searchHint">Мысалы: «қойма», «құрылыс», «бақша» деп жазып іздеңіз</div>
+  <button class="map-all-btn" onclick="openAllJobsMap()">
+   🗺️ <span data-i18n="mapViewAll">Картадан көру</span>
+  </button>
  </div>
 </section>
 
@@ -506,7 +533,6 @@ footer strong{color:var(--gold)}
   <label data-i18n="jobWhatsappLabel">WhatsApp (міндетті емес)</label>
   <input id="jobWhatsapp" type="tel" placeholder="Бос қалдырсаңыз — телефонмен бірдей">
 
-  <!-- ФОТО -->
   <label data-i18n="jobPhotoLabel">Фото (міндетті емес)</label>
   <div class="photo-upload" onclick="document.getElementById('jobPhotoInput').click()">
    <span class="pu-icon">📷</span>
@@ -519,7 +545,6 @@ footer strong{color:var(--gold)}
   </div>
   <input id="jobImageUrl" type="hidden" value="">
 
-  <!-- MAP PICKER -->
   <label data-i18n="jobLocationLabel">Жұмыс орны (картадан таңдаңыз) — міндетті емес</label>
   <div class="map-search-row">
    <input id="mapSearchInput" type="text" placeholder="Мекенжай жазыңыз (мыс: Абай 10, Алматы)">
@@ -563,6 +588,46 @@ footer strong{color:var(--gold)}
  </div>
 </div>
 
+<!-- ALL JOBS MAP MODAL -->
+<div class="modal-overlay" id="allJobsMapModal">
+ <div class="modal">
+  <div class="allmap-header">
+   <button class="modal-close" onclick="closeAllJobsMap()">×</button>
+   <h2 data-i18n="allJobsMapTitle">Картадағы жұмыстар</h2>
+   <p data-i18n="allJobsMapSub">Барлық жарнамалар бір картада</p>
+  </div>
+  <div class="allmap-filters">
+   <input id="allMapKeyword" type="text" placeholder="Кілт сөз...">
+   <select id="allMapCity">
+    <option value="">Барлық қалалар</option>
+    <option>Алматы</option><option>Астана</option><option>Шымкент</option>
+    <option>Талдықорған</option><option>Өскемен</option><option>Семей</option>
+    <option>Үржар</option><option>Қарағанды</option>
+   </select>
+   <select id="allMapKind">
+    <option value="">Барлық түрлер</option>
+    <option value="sağat">Сағаттық</option>
+    <option value="kelisim">Келісімді</option>
+    <option value="koterme">Көтерме</option>
+    <option value="qurylys">Құрылыс</option>
+    <option value="mausym">Маусымдық</option>
+   </select>
+  </div>
+  <div class="allmap-body">
+   <div class="allmap-count" id="allMapCount">0</div>
+   <div id="allJobsMap"></div>
+   <div class="allmap-legend">
+    <span>⏱️ Сағаттық</span>
+    <span>🤝 Келісімді</span>
+    <span>📦 Көтерме</span>
+    <span>🏗️ Құрылыс</span>
+    <span>🌾 Маусымдық</span>
+   </div>
+   <div class="allmap-empty" id="allMapEmpty" style="display:none" data-i18n="mapNoJobs">Картада жұмыс жоқ. Сүзгілерді өзгертіңіз.</div>
+  </div>
+ </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const TRANSLATIONS = {
@@ -583,6 +648,10 @@ const TRANSLATIONS = {
   jobAds: 'Жұмыс жарнамалары',
   workersNeed: 'адам керек', workersNeed1: '1 адам керек',
   contactBtn: 'Байланысу', whatsappBtn: 'WhatsApp', mapBtn: '📍 Картада',
+  mapViewAll: 'Картадан көру',
+  allJobsMapTitle: 'Картадағы жұмыстар',
+  allJobsMapSub: 'Барлық жарнамалар бір картада',
+  mapNoJobs: 'Картада жұмыс жоқ. Сүзгілерді өзгертіңіз.',
   emptyResult: 'Бұл іздеу бойынша әзірге жұмыс табылмады.',
   loadingJobs: 'Жүктелуде...',
   footerDesc: 'Қазақстан бойынша жұмыс іздеу және жұмыс жариялау платформасы.',
@@ -626,7 +695,6 @@ const TRANSLATIONS = {
   profileSaved: 'Профиль сәтті жаңартылды!', errSave: 'Сақтау сәтсіз аяқталды',
   maxJobsReached: 'Сізде 10 белсенді жарнама бар. Жаңасын қосу үшін ескісін өшіріңіз.',
   mapSearchNotFound: 'Мекенжай табылмады', mapSearchError: 'Іздеу қатесі',
-  mapPointSet: 'Орын таңдалды', mapPointCleared: 'Орын тазаланды',
   jobMapTitle: 'Жұмыс орны'
  },
  ru: {
@@ -646,6 +714,10 @@ const TRANSLATIONS = {
   jobAds: 'Объявления о работе',
   workersNeed: 'человек нужно', workersNeed1: 'нужен 1 человек',
   contactBtn: 'Связаться', whatsappBtn: 'WhatsApp', mapBtn: '📍 На карте',
+  mapViewAll: 'Посмотреть на карте',
+  allJobsMapTitle: 'Работы на карте',
+  allJobsMapSub: 'Все объявления на одной карте',
+  mapNoJobs: 'На карте нет работ. Измените фильтры.',
   emptyResult: 'По этому запросу пока ничего не найдено.',
   loadingJobs: 'Загрузка...',
   footerDesc: 'Платформа для поиска и публикации работы по Казахстану.',
@@ -689,7 +761,6 @@ const TRANSLATIONS = {
   profileSaved: 'Профиль успешно обновлён!', errSave: 'Не удалось сохранить',
   maxJobsReached: 'У вас 10 активных объявлений. Удалите старое, чтобы добавить новое.',
   mapSearchNotFound: 'Адрес не найден', mapSearchError: 'Ошибка поиска',
-  mapPointSet: 'Место выбрано', mapPointCleared: 'Место очищено',
   jobMapTitle: 'Место работы'
  },
  en: {
@@ -709,6 +780,10 @@ const TRANSLATIONS = {
   jobAds: 'Job listings',
   workersNeed: 'people needed', workersNeed1: '1 person needed',
   contactBtn: 'Contact', whatsappBtn: 'WhatsApp', mapBtn: '📍 On map',
+  mapViewAll: 'View on map',
+  allJobsMapTitle: 'Jobs on map',
+  allJobsMapSub: 'All listings on one map',
+  mapNoJobs: 'No jobs on map. Change filters.',
   emptyResult: 'No jobs found for this search.',
   loadingJobs: 'Loading...',
   footerDesc: 'Job search and posting platform across Kazakhstan.',
@@ -752,7 +827,6 @@ const TRANSLATIONS = {
   profileSaved: 'Profile updated successfully!', errSave: 'Failed to save',
   maxJobsReached: 'You have 10 active listings. Delete an old one to add a new one.',
   mapSearchNotFound: 'Address not found', mapSearchError: 'Search error',
-  mapPointSet: 'Location selected', mapPointCleared: 'Location cleared',
   jobMapTitle: 'Job location'
  }
 };
@@ -767,6 +841,14 @@ let uploadingPhoto = false;
 
 const CLOUDINARY_CLOUD_NAME = 'ufuaqany';
 const CLOUDINARY_UPLOAD_PRESET = 'tulpar_jobs';
+
+const KIND_COLORS = {
+ 'sağat': '#e9b84c',
+ 'kelisim': '#17613e',
+ 'koterme': '#26764f',
+ 'qurylys': '#d97706',
+ 'mausym': '#7c3aed'
+};
 
 function t(key){
  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
@@ -794,6 +876,7 @@ function applyLang(lang){
   if(bt) bt.textContent = t('saveBtn');
  }
  renderJobs(currentJobsView());
+ if (allMapInstance) renderAllMapMarkers();
  setTimeout(()=>{ if(typeof updateAuthUI === 'function') updateAuthUI(); }, 0);
 }
 
@@ -803,15 +886,15 @@ function setLang(lang){ applyLang(lang); }
 let pickerMap = null;
 let pickerMarker = null;
 let jobMapInstance = null;
+let allMapInstance = null;
+let allMapMarkersLayer = null;
 
 function initPickerMap(){
  if (pickerMap) return;
  pickerMap = L.map('mapPicker').setView([48.0196, 66.9237], 5);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '© OpenStreetMap'
+  maxZoom: 19, attribution: '© OpenStreetMap'
  }).addTo(pickerMap);
-
  pickerMap.on('click', function(e){
   setMapPoint(e.latlng.lat, e.latlng.lng, null);
  });
@@ -822,15 +905,12 @@ function setMapPoint(lat, lng, address){
  if (pickerMarker) pickerMap.removeLayer(pickerMarker);
  pickerMarker = L.marker([lat, lng]).addTo(pickerMap);
  pickerMap.setView([lat, lng], 15);
-
  document.getElementById('jobLat').value = lat;
  document.getElementById('jobLng').value = lng;
-
  if (address) {
   document.getElementById('jobAddress').value = address;
   document.getElementById('mapAddressDisplay').textContent = '📍 ' + address;
  } else {
-  // Reverse geocoding
   document.getElementById('mapAddressDisplay').textContent = '📍 ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
   reverseGeocode(lat, lng);
  }
@@ -881,16 +961,11 @@ function openJobMap(lat, lng, address, title){
  document.getElementById('jobMapTitle').textContent = title || t('jobMapTitle');
  document.getElementById('jobMapAddress').textContent = address || '';
  document.getElementById('jobMapCoords').textContent = lat.toFixed(5) + ', ' + lng.toFixed(5);
-
  setTimeout(()=>{
-  if (jobMapInstance) {
-   jobMapInstance.remove();
-   jobMapInstance = null;
-  }
+  if (jobMapInstance) { jobMapInstance.remove(); jobMapInstance = null; }
   jobMapInstance = L.map('jobMap').setView([lat, lng], 15);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-   maxZoom: 19,
-   attribution: '© OpenStreetMap'
+   maxZoom: 19, attribution: '© OpenStreetMap'
   }).addTo(jobMapInstance);
   L.marker([lat, lng]).addTo(jobMapInstance);
   setTimeout(()=>{ jobMapInstance.invalidateSize(); }, 200);
@@ -900,6 +975,100 @@ function openJobMap(lat, lng, address, title){
 function closeJobMap(){
  document.getElementById('jobMapModal').classList.remove('open');
  document.body.style.overflow = '';
+}
+
+/* ===== ALL JOBS MAP ===== */
+function openAllJobsMap(){
+ document.getElementById('allJobsMapModal').classList.add('open');
+ document.body.style.overflow = 'hidden';
+ document.getElementById('allMapKeyword').value = '';
+ document.getElementById('allMapCity').value = '';
+ document.getElementById('allMapKind').value = '';
+
+ setTimeout(()=>{
+  if (!allMapInstance) {
+   allMapInstance = L.map('allJobsMap').setView([48.0196, 66.9237], 5);
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '© OpenStreetMap'
+   }).addTo(allMapInstance);
+   allMapMarkersLayer = L.layerGroup().addTo(allMapInstance);
+  }
+  setTimeout(()=>{ allMapInstance.invalidateSize(); }, 200);
+  renderAllMapMarkers();
+ }, 150);
+}
+
+function closeAllJobsMap(){
+ document.getElementById('allJobsMapModal').classList.remove('open');
+ document.body.style.overflow = '';
+}
+
+function filterAllMapJobs(){
+ if (!allMapInstance) return;
+ renderAllMapMarkers();
+}
+
+function renderAllMapMarkers(){
+ if (!allMapInstance || !allMapMarkersLayer) return;
+ allMapMarkersLayer.clearLayers();
+
+ const kw = document.getElementById('allMapKeyword').value.toLowerCase().trim();
+ const city = document.getElementById('allMapCity').value;
+ const kind = document.getElementById('allMapKind').value;
+
+ const filtered = allJobs.filter(j => {
+  if (!j.lat || !j.lng) return false;
+  if (city && j.city !== city) return false;
+  if (kind && j.kind !== kind) return false;
+  if (kw) {
+   const text = (j.title + ' ' + (j.description || '') + ' ' + j.city).toLowerCase();
+   if (!text.includes(kw)) return false;
+  }
+  return true;
+ });
+
+ document.getElementById('allMapCount').textContent = filtered.length;
+ document.getElementById('allMapEmpty').style.display = filtered.length ? 'none' : 'block';
+
+ filtered.forEach(j => {
+  const color = KIND_COLORS[j.kind] || '#17613e';
+  const icon = L.divIcon({
+   className: 'custom-marker',
+   html: `<div style="background:${color};width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid white;box-shadow:0 3px 10px rgba(0,0,0,.3)"></div>`,
+   iconSize: [28, 28],
+   iconAnchor: [14, 28],
+   popupAnchor: [0, -28]
+  });
+  const marker = L.marker([j.lat, j.lng], { icon });
+
+  const phone = j.contact_phone || '';
+  const wa = j.contact_whatsapp || j.contact_phone || '';
+  const waLink = 'https://wa.me/' + String(wa).replace(/\D/g,'');
+  const telLink = 'tel:' + String(phone).replace(/\s+/g,'');
+  const workers = j.workers_needed || 1;
+
+  const popupHtml = `
+   <div class="map-popup">
+    <h4>${escapeHtml(j.title)}</h4>
+    <div class="mp-salary">${escapeHtml(j.salary)}</div>
+    <div class="mp-info">
+     📍 ${escapeHtml(j.city)}${j.address ? '<br>' + escapeHtml(j.address.substring(0,60)) + (j.address.length > 60 ? '...' : '') : ''}<br>
+     👥 ${workers} ${t('workersNeed')}
+    </div>
+    <div class="mp-btns">
+     <a href="${telLink}" class="mp-btn">${t('contactBtn')}</a>
+     ${wa ? `<a href="${waLink}" target="_blank" rel="noopener" class="mp-btn wa">${t('whatsappBtn')}</a>` : ''}
+    </div>
+   </div>
+  `;
+  marker.bindPopup(popupHtml);
+  marker.addTo(allMapMarkersLayer);
+ });
+
+ if (filtered.length > 0 && document.getElementById('allMapCity').value === '' && document.getElementById('allMapKind').value === '' && kw === '') {
+  const group = L.featureGroup(filtered.map(j => L.marker([j.lat, j.lng])));
+  allMapInstance.fitBounds(group.getBounds().pad(0.15));
+ }
 }
 
 /* ===== SEARCH ===== */
@@ -1159,7 +1328,6 @@ function addJob(){
  document.getElementById('mapSearchInput').value='';
  removePhoto();
  clearMapPoint();
-
  setTimeout(()=>{
   if (!pickerMap) initPickerMap();
   setTimeout(()=>{ pickerMap.invalidateSize(); }, 200);
@@ -1198,7 +1366,6 @@ async function editJob(id){
   document.getElementById('jobError').classList.remove('show');
   document.getElementById('jobModal').classList.add('open');
   document.body.style.overflow='hidden';
-
   setTimeout(()=>{
    if (!pickerMap) initPickerMap();
    setTimeout(()=>{
@@ -1210,7 +1377,6 @@ async function editJob(id){
     }
    }, 200);
   }, 300);
-
  } catch(e){ alert(t('errNetwork')); }
 }
 
@@ -1555,9 +1721,14 @@ document.addEventListener('keydown',e=>{
   closeJobModal();
   closeMyJobsModal();
   closeJobMap();
+  closeAllJobsMap();
  }
 });
 document.getElementById('keyword').addEventListener('keypress',e=>{ if(e.key==='Enter') searchJobs(); });
+
+document.getElementById('allMapKeyword').addEventListener('input', filterAllMapJobs);
+document.getElementById('allMapCity').addEventListener('change', filterAllMapJobs);
+document.getElementById('allMapKind').addEventListener('change', filterAllMapJobs);
 
 try {
  const saved = localStorage.getItem('tulpar_lang');
