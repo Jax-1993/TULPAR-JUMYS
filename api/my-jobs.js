@@ -23,7 +23,7 @@ export default async function handler(req, res) {
         const one = await sql`
           SELECT id, title, description, kind, city, salary,
                  workers_needed, contact_phone, contact_whatsapp,
-                 image_url, is_active, created_at
+                 image_url, lat, lng, address, is_active, created_at
           FROM jobs
           WHERE id = ${jobId} AND employer_id = ${userId}
           LIMIT 1
@@ -35,7 +35,7 @@ export default async function handler(req, res) {
       const jobs = await sql`
         SELECT id, title, description, kind, city, salary,
                workers_needed, contact_phone, contact_whatsapp,
-               image_url, is_active, created_at
+               image_url, lat, lng, address, is_active, created_at
         FROM jobs
         WHERE employer_id = ${userId}
         ORDER BY created_at DESC
