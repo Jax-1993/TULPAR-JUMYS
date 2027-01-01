@@ -12,67 +12,29 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
- --green-900:#0a241c;
- --green-800:#102b24;
- --green-700:#17613e;
- --green-600:#1e7a4d;
- --green-500:#26764f;
- --green-100:#edf7f0;
- --gold:#e9b84c;
- --gold-dark:#d9a838;
- --bg:#f0f4f1;
- --card:#ffffff;
- --text:#17251f;
- --muted:#6d7a72;
- --border:#e2e8e3;
+ --green-900:#0a241c;--green-800:#102b24;--green-700:#17613e;--green-600:#1e7a4d;
+ --green-500:#26764f;--green-100:#edf7f0;--gold:#e9b84c;--gold-dark:#d9a838;
+ --bg:#f0f4f1;--card:#ffffff;--text:#17251f;--muted:#6d7a72;--border:#e2e8e3;
  --shadow-sm:0 2px 8px rgba(16,43,36,.06);
  --shadow-md:0 6px 20px rgba(16,43,36,.10);
  --shadow-lg:0 12px 36px rgba(16,43,36,.16);
  --radius:14px;
 }
-body{
- margin:0;
- font-family:'Inter',Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- padding-bottom:82px;
- -webkit-font-smoothing:antialiased;
-}
+body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:82px;-webkit-font-smoothing:antialiased}
 button{font-family:inherit}
 input,select,textarea{font-family:inherit}
 
-/* ===== HEADER ===== */
-header{
- background:linear-gradient(135deg,var(--green-900) 0%,var(--green-800) 60%,#143d30 100%);
- color:white;
- padding:14px 5%;
- position:sticky;top:0;z-index:100;
- box-shadow:0 4px 20px rgba(0,0,0,.25);
-}
+header{background:linear-gradient(135deg,var(--green-900) 0%,var(--green-800) 60%,#143d30 100%);color:white;padding:14px 5%;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.25)}
 .nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .logo{font-size:22px;font-weight:900;letter-spacing:.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .logo span{color:var(--gold)}
-.search-btn{
- flex:1;max-width:340px;display:flex;align-items:center;gap:8px;
- background:rgba(255,255,255,.10);
- border:1px solid rgba(233,184,76,.40);
- color:#d6e5dc;padding:10px 14px;border-radius:11px;
- cursor:pointer;font-size:14px;transition:.25s;
-}
+.search-btn{flex:1;max-width:340px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(233,184,76,.40);color:#d6e5dc;padding:10px 14px;border-radius:11px;cursor:pointer;font-size:14px;transition:.25s}
 .search-btn:hover{background:rgba(255,255,255,.18);border-color:var(--gold);color:white;transform:translateY(-1px)}
 .search-btn .lupa{font-size:16px;line-height:1}
 .nav-right{display:flex;align-items:center;gap:8px}
-.nav-right button{
- border:1px solid var(--gold);background:transparent;color:white;
- padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;
- font-size:13px;white-space:nowrap;transition:.25s;
-}
+.nav-right button{border:1px solid var(--gold);background:transparent;color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap;transition:.25s}
 .nav-right button:hover{background:var(--gold);color:var(--green-900)}
-.menu-btn{
- display:flex;align-items:center;justify-content:center;
- width:42px;height:42px;border:1px solid var(--gold);background:transparent;
- border-radius:10px;cursor:pointer;padding:0;transition:.25s;
-}
+.menu-btn{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--gold);background:transparent;border-radius:10px;cursor:pointer;padding:0;transition:.25s}
 .menu-btn:hover{background:var(--gold)}
 .menu-btn:hover span,.menu-btn:hover span::before,.menu-btn:hover span::after{background:var(--green-900)}
 .menu-btn span{display:block;width:20px;height:2px;background:white;position:relative;transition:.25s}
@@ -80,98 +42,44 @@ header{
 .menu-btn span::before{top:-6px}
 .menu-btn span::after{top:6px}
 
-/* ===== MENU ===== */
 .menu-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;backdrop-filter:blur(2px)}
 .menu-overlay.open{display:block}
-.menu-panel{
- position:fixed;top:0;right:-320px;width:300px;height:100vh;
- background:white;z-index:201;transition:right .35s cubic-bezier(.4,0,.2,1);
- padding:20px;box-shadow:-8px 0 30px rgba(0,0,0,.2);overflow-y:auto;
-}
+.menu-panel{position:fixed;top:0;right:-320px;width:300px;height:100vh;background:white;z-index:201;transition:right .35s cubic-bezier(.4,0,.2,1);padding:20px;box-shadow:-8px 0 30px rgba(0,0,0,.2);overflow-y:auto}
 .menu-panel.open{right:0}
 .menu-panel h3{margin:0 0 20px;color:var(--green-800);font-size:18px;font-weight:800}
-.menu-panel button{
- display:block;width:100%;text-align:left;background:transparent;border:0;
- padding:14px 12px;border-radius:10px;font-size:15px;color:var(--text);
- cursor:pointer;margin-bottom:4px;font-weight:600;transition:.2s;
-}
+.menu-panel button{display:block;width:100%;text-align:left;background:transparent;border:0;padding:14px 12px;border-radius:10px;font-size:15px;color:var(--text);cursor:pointer;margin-bottom:4px;font-weight:600;transition:.2s}
 .menu-panel button:hover{background:var(--green-100);color:var(--green-700)}
 .menu-panel .divider{height:1px;background:#e4eae5;margin:12px 0}
-.menu-close{
- position:absolute;top:15px;right:15px;background:transparent;border:0;
- font-size:24px;cursor:pointer;color:var(--text);width:40px;height:40px;border-radius:50%;
- transition:.2s;
-}
+.menu-close{position:absolute;top:15px;right:15px;background:transparent;border:0;font-size:24px;cursor:pointer;color:var(--text);width:40px;height:40px;border-radius:50%;transition:.2s}
 .menu-close:hover{background:#f5f7f5}
 .lang-title{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:700}
 .lang-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.lang-btn{
- width:auto !important;display:inline-flex !important;align-items:center;justify-content:center;
- gap:6px;border:1px solid #dce3de !important;padding:9px 13px !important;
- font-size:14px !important;border-radius:10px !important;margin:0 !important;
- flex:1;min-width:80px;transition:.2s;
-}
+.lang-btn{width:auto !important;display:inline-flex !important;align-items:center;justify-content:center;gap:6px;border:1px solid #dce3de !important;padding:9px 13px !important;font-size:14px !important;border-radius:10px !important;margin:0 !important;flex:1;min-width:80px;transition:.2s}
 .lang-btn:hover{background:var(--green-100) !important}
 .lang-btn.active{background:var(--green-700) !important;color:white !important;border-color:var(--green-700) !important}
 
-/* ===== HERO ===== */
-.hero{
- background:linear-gradient(135deg,#0a241c 0%,#17452f 50%,#205c43 100%);
- color:white;padding:60px 5% 50px;position:relative;overflow:hidden;
-}
-.hero::before{
- content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;
- background:radial-gradient(circle,rgba(233,184,76,.18) 0%,transparent 70%);
- border-radius:50%;pointer-events:none;
-}
-.hero::after{
- content:'';position:absolute;bottom:-120px;left:-60px;width:280px;height:280px;
- background:radial-gradient(circle,rgba(38,118,79,.35) 0%,transparent 70%);
- border-radius:50%;pointer-events:none;
-}
+.hero{background:linear-gradient(135deg,#0a241c 0%,#17452f 50%,#205c43 100%);color:white;padding:60px 5% 50px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(233,184,76,.18) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-120px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(38,118,79,.35) 0%,transparent 70%);border-radius:50%;pointer-events:none}
 .hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
 .hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;font-weight:900;letter-spacing:-.5px}
 .hero p{color:#cfe0d6;font-size:17px;line-height:1.55;max-width:620px}
-.search{
- display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;
- margin-top:28px;background:white;padding:12px;border-radius:16px;
- box-shadow:0 12px 40px rgba(0,0,0,.25);
-}
-input,select{
- width:100%;padding:14px;border:1px solid #dce3de;border-radius:10px;
- font-size:15px;background:white;color:var(--text);transition:.2s;
-}
+.search{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;margin-top:28px;background:white;padding:12px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+input,select{width:100%;padding:14px;border:1px solid #dce3de;border-radius:10px;font-size:15px;background:white;color:var(--text);transition:.2s}
 input:focus,select:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(38,118,79,.12)}
 input::placeholder{color:#9aa8a0}
 button{cursor:pointer}
-.search button,.primary{
- background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%);
- color:var(--green-900);border:0;padding:14px 22px;border-radius:10px;
- font-weight:800;font-size:15px;transition:.25s;box-shadow:0 3px 12px rgba(233,184,76,.35);
-}
+.search button,.primary{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%);color:var(--green-900);border:0;padding:14px 22px;border-radius:10px;font-weight:800;font-size:15px;transition:.25s;box-shadow:0 3px 12px rgba(233,184,76,.35)}
 .search button:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(233,184,76,.5)}
 .search-hint{color:#b8cfc2;font-size:13px;margin-top:10px;text-align:center}
 
-/* ===== MAIN ===== */
 main{max-width:1100px;margin:40px auto;padding:0 18px}
-.section-title{
- font-size:23px;margin:0 0 20px;font-weight:800;color:var(--green-800);
- display:flex;align-items:center;gap:10px;
-}
+.section-title{font-size:23px;margin:0 0 20px;font-weight:800;color:var(--green-800);display:flex;align-items:center;gap:10px}
 .section-title::before{content:'';width:4px;height:22px;background:var(--gold);border-radius:2px}
 
-/* ===== CATEGORIES (5 карточка) ===== */
 .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.category{
- background:white;border:1px solid var(--border);border-radius:var(--radius);
- padding:20px 10px;text-align:center;cursor:pointer;transition:.25s;
- position:relative;overflow:hidden;box-shadow:var(--shadow-sm);
-}
-.category::before{
- content:'';position:absolute;top:0;left:0;right:0;height:3px;
- background:linear-gradient(90deg,var(--green-500),var(--gold));
- transform:scaleX(0);transform-origin:left;transition:.3s;
-}
+.category{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:20px 10px;text-align:center;cursor:pointer;transition:.25s;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.category::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green-500),var(--gold));transform:scaleX(0);transform-origin:left;transition:.3s}
 .category:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--green-500)}
 .category:hover::before{transform:scaleX(1)}
 .category.active{border-color:var(--green-500);background:var(--green-100);box-shadow:var(--shadow-md)}
@@ -181,121 +89,59 @@ main{max-width:1100px;margin:40px auto;padding:0 18px}
 .category h3{font-size:14px;margin:10px 0 4px;font-weight:800;color:var(--green-800)}
 .category p{font-size:11px;color:var(--muted);margin:0}
 
-/* ===== ACTIONS ===== */
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0}
 .actions button{padding:14px 20px;border-radius:11px;font-weight:700;font-size:15px;transition:.25s}
 .outline{background:white;border:1.5px solid var(--green-700);color:var(--green-700)}
 .outline:hover{background:var(--green-100);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 
-/* ===== JOBS ===== */
 .jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.job{
- background:white;border:1px solid var(--border);border-radius:var(--radius);
- padding:20px;position:relative;transition:.25s;box-shadow:var(--shadow-sm);
-}
+.job{background:white;border:1px solid var(--border);border-radius:var(--radius);position:relative;transition:.25s;box-shadow:var(--shadow-sm);overflow:hidden}
 .job:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:#cfe0d6}
+.job-image{width:100%;height:180px;object-fit:cover;display:block;background:#e4eae5}
+.job-body{padding:20px}
 .job h3{margin:0 0 10px;font-size:18px;font-weight:800;color:var(--green-900);padding-right:38px}
-.tag{
- display:inline-block;background:linear-gradient(135deg,#eaf4ed,#d9ecdf);
- color:var(--green-700);padding:6px 10px;border-radius:7px;font-size:11px;
- font-weight:800;letter-spacing:.3px;
-}
-.salary{
- font-size:21px;font-weight:900;color:var(--green-700);
- margin:14px 0 8px;letter-spacing:-.3px;
-}
+.tag{display:inline-block;background:linear-gradient(135deg,#eaf4ed,#d9ecdf);color:var(--green-700);padding:6px 10px;border-radius:7px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.salary{font-size:21px;font-weight:900;color:var(--green-700);margin:14px 0 8px;letter-spacing:-.3px}
 .info{color:var(--muted);font-size:13px;line-height:1.8}
-.job-desc{
- color:#4a5a52;font-size:14px;line-height:1.55;margin:10px 0 4px;
- padding-top:10px;border-top:1px dashed #e2e8e3;
-}
-.contact{
- margin-top:14px;background:linear-gradient(135deg,var(--green-700),var(--green-600));
- color:white;border:0;padding:11px 17px;border-radius:9px;font-weight:700;
- margin-right:8px;transition:.2s;
-}
+.job-desc{color:#4a5a52;font-size:14px;line-height:1.55;margin:10px 0 4px;padding-top:10px;border-top:1px dashed #e2e8e3}
+.contact{margin-top:14px;background:linear-gradient(135deg,var(--green-700),var(--green-600));color:white;border:0;padding:11px 17px;border-radius:9px;font-weight:700;margin-right:8px;transition:.2s}
 .contact:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(23,97,62,.3)}
 .whatsapp{background:linear-gradient(135deg,#25D366,#1ebe5b)}
 .whatsapp:hover{box-shadow:0 4px 14px rgba(37,211,102,.4)}
 .empty{display:none;padding:30px;background:white;border-radius:var(--radius);text-align:center;color:var(--muted);box-shadow:var(--shadow-sm)}
 .loading{padding:30px;text-align:center;color:var(--muted)}
 
-/* ===== FAVORITE ===== */
-.fav{
- position:absolute;top:15px;right:15px;background:transparent;border:0;
- width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
- font-size:20px;color:#a0aca4;cursor:pointer;transition:.25s;
-}
+.fav{position:absolute;top:15px;right:15px;background:rgba(255,255,255,.9);border:0;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#a0aca4;cursor:pointer;transition:.25s;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2}
 .fav:hover{background:#fef2f3;color:#e05a6a;transform:scale(1.1)}
 .fav.active{color:#e05a6a}
 
-/* ===== FOOTER ===== */
-footer{
- margin-top:50px;background:linear-gradient(135deg,#0a241c,#143d30);
- color:#d4e2d9;padding:36px 5%;text-align:center;line-height:1.8;
-}
+footer{margin-top:50px;background:linear-gradient(135deg,#0a241c,#143d30);color:#d4e2d9;padding:36px 5%;text-align:center;line-height:1.8}
 footer .logo{justify-content:center;margin-bottom:8px}
 footer strong{color:var(--gold)}
 
-/* ===== BOTTOM NAV ===== */
-.bottom-nav{
- position:fixed;left:0;right:0;bottom:0;z-index:90;
- background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
- border-top:1px solid var(--border);
- box-shadow:0 -4px 20px rgba(0,0,0,.08);
- display:grid;grid-template-columns:repeat(5,1fr);
- padding-bottom:env(safe-area-inset-bottom,0);
-}
-.bottom-nav button{
- background:transparent;border:0;display:flex;flex-direction:column;
- align-items:center;justify-content:center;padding:10px 4px;gap:3px;
- font-size:11px;color:#7a8a80;font-weight:700;cursor:pointer;transition:.2s;
-}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);box-shadow:0 -4px 20px rgba(0,0,0,.08);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0)}
+.bottom-nav button{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;gap:3px;font-size:11px;color:#7a8a80;font-weight:700;cursor:pointer;transition:.2s}
 .bottom-nav button .icon{font-size:22px;line-height:1;transition:.25s}
 .bottom-nav button:hover,.bottom-nav button.active{color:var(--green-700)}
 .bottom-nav button.active .icon{transform:translateY(-2px) scale(1.1)}
-.bottom-nav button .plus{
- background:linear-gradient(135deg,var(--gold),var(--gold-dark));
- color:var(--green-900);width:46px;height:46px;border-radius:50%;
- display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;
- margin-top:-20px;box-shadow:0 4px 14px rgba(233,184,76,.5);transition:.25s;
-}
+.bottom-nav button .plus{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--green-900);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;margin-top:-20px;box-shadow:0 4px 14px rgba(233,184,76,.5);transition:.25s}
 .bottom-nav button .plus:hover{transform:scale(1.08)}
 .bottom-nav button .plus-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}
 
-/* ===== MODALS ===== */
-.modal-overlay{
- display:none;position:fixed;inset:0;background:rgba(10,36,28,.65);
- z-index:300;align-items:center;justify-content:center;padding:20px;
- backdrop-filter:blur(3px);
-}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,36,28,.65);z-index:300;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
 .modal-overlay.open{display:flex;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal{
- background:white;border-radius:18px;padding:24px;width:100%;max-width:420px;
- box-shadow:var(--shadow-lg);position:relative;max-height:90vh;overflow-y:auto;
- animation:slideUp .25s ease;
-}
+.modal{background:white;border-radius:18px;padding:24px;width:100%;max-width:420px;box-shadow:var(--shadow-lg);position:relative;max-height:90vh;overflow-y:auto;animation:slideUp .25s ease}
 @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .modal h2{margin:0 0 6px;color:var(--green-800);font-size:22px;font-weight:800}
 .modal p.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
-.modal-close{
- position:absolute;top:12px;right:12px;background:transparent;border:0;
- font-size:24px;cursor:pointer;color:var(--text);width:36px;height:36px;border-radius:50%;transition:.2s;
-}
+.modal-close{position:absolute;top:12px;right:12px;background:transparent;border:0;font-size:24px;cursor:pointer;color:var(--text);width:36px;height:36px;border-radius:50%;transition:.2s}
 .modal-close:hover{background:#f5f7f5}
 .modal label{display:block;font-size:13px;color:#4a5a52;font-weight:700;margin:12px 0 5px}
-.modal input,.modal select,.modal textarea{
- width:100%;padding:13px;border:1px solid #dce3de;border-radius:10px;
- font-size:15px;background:white;color:var(--text);
-}
+.modal input,.modal select,.modal textarea{width:100%;padding:13px;border:1px solid #dce3de;border-radius:10px;font-size:15px;background:white;color:var(--text)}
 .modal textarea{resize:vertical;min-height:70px}
 .modal input:focus,.modal select:focus,.modal textarea:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(38,118,79,.12)}
-.modal .btn-primary{
- width:100%;margin-top:18px;
- background:linear-gradient(135deg,var(--green-700),var(--green-600));
- color:white;border:0;padding:15px;border-radius:11px;font-weight:800;font-size:16px;transition:.25s;
-}
+.modal .btn-primary{width:100%;margin-top:18px;background:linear-gradient(135deg,var(--green-700),var(--green-600));color:white;border:0;padding:15px;border-radius:11px;font-weight:800;font-size:16px;transition:.25s}
 .modal .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(23,97,62,.3)}
 .modal .btn-primary:disabled{opacity:.6;cursor:not-allowed}
 .modal .error{color:#d33;font-size:13px;margin-top:10px;display:none}
@@ -303,17 +149,8 @@ footer strong{color:var(--gold)}
 .modal .hint{color:var(--muted);font-size:12px;margin-top:8px}
 .modal .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-.profile-box{
- background:white;border-radius:18px;padding:24px;max-width:400px;width:100%;
- position:relative;box-shadow:var(--shadow-lg);animation:slideUp .25s ease;
-}
-.profile-avatar{
- width:74px;height:74px;border-radius:50%;
- background:linear-gradient(135deg,var(--green-700),var(--green-500));
- color:white;display:flex;align-items:center;justify-content:center;
- font-size:28px;font-weight:900;margin:0 auto 12px;
- box-shadow:0 6px 18px rgba(23,97,62,.35);
-}
+.profile-box{background:white;border-radius:18px;padding:24px;max-width:400px;width:100%;position:relative;box-shadow:var(--shadow-lg);animation:slideUp .25s ease}
+.profile-avatar{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,var(--green-700),var(--green-500));color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto 12px;box-shadow:0 6px 18px rgba(23,97,62,.35)}
 .profile-name{text-align:center;font-size:20px;font-weight:800;margin:0 0 4px;color:var(--green-900)}
 .profile-role{text-align:center;color:var(--muted);font-size:13px;margin:0 0 18px;font-weight:600}
 .profile-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eef2ef;font-size:14px}
@@ -329,10 +166,7 @@ footer strong{color:var(--gold)}
 .btn-edit{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--green-900);width:100% !important;margin-top:18px;flex:none !important;font-weight:800}
 .btn-edit:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(233,184,76,.4)}
 
-.my-job-item{
- background:#f7faf8;border:1px solid var(--border);border-radius:12px;
- padding:14px;margin-bottom:10px;transition:.2s;
-}
+.my-job-item{background:#f7faf8;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;transition:.2s}
 .my-job-item:hover{border-color:var(--green-500);box-shadow:var(--shadow-sm)}
 .my-job-item h4{margin:0 0 6px;font-size:15px;color:var(--green-900);font-weight:800}
 .my-job-item .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
@@ -342,10 +176,17 @@ footer strong{color:var(--gold)}
 .my-job-item .edit-btn{background:#e9f5ee;color:var(--green-700);border:0;padding:8px 12px;border-radius:8px;font-weight:700;font-size:12px;margin-right:6px;transition:.2s}
 .my-job-item .edit-btn:hover{background:#d5ecdc}
 
-/* ===== RESPONSIVE ===== */
-@media(max-width:900px){
- .categories{grid-template-columns:repeat(3,1fr)}
-}
+/* PHOTO UPLOAD */
+.photo-upload{border:2px dashed #dce3de;border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:.2s;background:#fafcfb}
+.photo-upload:hover{border-color:var(--green-500);background:var(--green-100)}
+.photo-upload input{display:none}
+.photo-upload .pu-icon{font-size:32px;display:block;margin-bottom:6px}
+.photo-upload .pu-text{font-size:13px;color:var(--muted);font-weight:600}
+.photo-preview{position:relative;margin-top:10px;border-radius:12px;overflow:hidden}
+.photo-preview img{width:100%;max-height:200px;object-fit:cover;display:block}
+.photo-remove{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:white;border:0;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+
+@media(max-width:900px){.categories{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:750px){
  .search{grid-template-columns:1fr 1fr}
  .search button{grid-column:span 2}
@@ -510,7 +351,7 @@ footer strong{color:var(--gold)}
  </button>
 </nav>
 
-<!-- AUTH MODAL -->
+<!-- AUTH -->
 <div class="modal-overlay" id="authModal">
  <div class="modal">
   <button class="modal-close" onclick="closeAuthModal()">×</button>
@@ -548,7 +389,7 @@ footer strong{color:var(--gold)}
  </div>
 </div>
 
-<!-- PROFILE MODAL -->
+<!-- PROFILE -->
 <div class="modal-overlay" id="profileModal">
  <div class="profile-box">
   <button class="modal-close" onclick="closeProfileModal()">×</button>
@@ -579,7 +420,7 @@ footer strong{color:var(--gold)}
  </div>
 </div>
 
-<!-- EDIT PROFILE MODAL -->
+<!-- EDIT PROFILE -->
 <div class="modal-overlay" id="editProfileModal">
  <div class="modal">
   <button class="modal-close" onclick="closeEditProfile()">×</button>
@@ -607,7 +448,7 @@ footer strong{color:var(--gold)}
  </div>
 </div>
 
-<!-- ADD / EDIT JOB MODAL -->
+<!-- ADD / EDIT JOB -->
 <div class="modal-overlay" id="jobModal">
  <div class="modal">
   <button class="modal-close" onclick="closeJobModal()">×</button>
@@ -646,6 +487,20 @@ footer strong{color:var(--gold)}
   <input id="jobPhone" type="tel" placeholder="+7 701 123 45 67">
   <label data-i18n="jobWhatsappLabel">WhatsApp (міндетті емес)</label>
   <input id="jobWhatsapp" type="tel" placeholder="Бос қалдырсаңыз — телефонмен бірдей">
+
+  <!-- ФОТО ЖҮКТЕУ -->
+  <label data-i18n="jobPhotoLabel">Фото (міндетті емес)</label>
+  <div class="photo-upload" onclick="document.getElementById('jobPhotoInput').click()">
+   <span class="pu-icon">📷</span>
+   <span class="pu-text" data-i18n="photoUploadText">Фото таңдау үшін басыңыз</span>
+   <input id="jobPhotoInput" type="file" accept="image/*" onchange="onPhotoSelected(event)">
+  </div>
+  <div class="photo-preview" id="photoPreview" style="display:none">
+   <img id="photoPreviewImg" alt="preview">
+   <button class="photo-remove" onclick="removePhoto()">×</button>
+  </div>
+  <input id="jobImageUrl" type="hidden" value="">
+
   <label data-i18n="jobDescLabel">Сипаттама (міндетті емес)</label>
   <textarea id="jobDesc" placeholder="Жұмыс туралы толығырақ..."></textarea>
   <button class="btn-primary" id="jobBtn" onclick="submitJob()">
@@ -655,7 +510,7 @@ footer strong{color:var(--gold)}
  </div>
 </div>
 
-<!-- MY JOBS MODAL -->
+<!-- MY JOBS -->
 <div class="modal-overlay" id="myJobsModal">
  <div class="modal">
   <button class="modal-close" onclick="closeMyJobsModal()">×</button>
@@ -723,6 +578,10 @@ const TRANSLATIONS = {
   jobWorkersLabel: 'Адам саны *',
   jobPhoneLabel: 'Байланыс телефоны *',
   jobWhatsappLabel: 'WhatsApp (міндетті емес)',
+  jobPhotoLabel: 'Фото (міндетті емес)',
+  photoUploadText: 'Фото таңдау үшін басыңыз',
+  photoUploading: 'Жүктелуде...',
+  photoError: 'Суретті жүктеу сәтсіз',
   jobDescLabel: 'Сипаттама (міндетті емес)',
   publishBtn: 'Жариялау',
   jobPublished: 'Жарнама сәтті жарияланды!',
@@ -803,6 +662,10 @@ const TRANSLATIONS = {
   jobWorkersLabel: 'Кол-во людей *',
   jobPhoneLabel: 'Контактный телефон *',
   jobWhatsappLabel: 'WhatsApp (необязательно)',
+  jobPhotoLabel: 'Фото (необязательно)',
+  photoUploadText: 'Нажмите чтобы выбрать фото',
+  photoUploading: 'Загрузка...',
+  photoError: 'Не удалось загрузить фото',
   jobDescLabel: 'Описание (необязательно)',
   publishBtn: 'Опубликовать',
   jobPublished: 'Объявление успешно опубликовано!',
@@ -883,6 +746,10 @@ const TRANSLATIONS = {
   jobWorkersLabel: 'Workers needed *',
   jobPhoneLabel: 'Contact phone *',
   jobWhatsappLabel: 'WhatsApp (optional)',
+  jobPhotoLabel: 'Photo (optional)',
+  photoUploadText: 'Tap to choose a photo',
+  photoUploading: 'Uploading...',
+  photoError: 'Failed to upload photo',
   jobDescLabel: 'Description (optional)',
   publishBtn: 'Publish',
   jobPublished: 'Job published successfully!',
@@ -916,6 +783,7 @@ let favoriteIds = [];
 let showOnlyFavorites = false;
 let myJobsCache = [];
 let editingJobId = null;
+let uploadingPhoto = false;
 
 function t(key){
  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || key;
@@ -1101,20 +969,24 @@ function renderJobs(jobs){
   const telLink = 'tel:' + String(phone).replace(/\s+/g,'');
   const desc = j.description ? '<div class="job-desc">' + escapeHtml(j.description) + '</div>' : '';
   const isFav = favoriteIds.includes(j.id);
+  const img = j.image_url ? `<img class="job-image" src="${escapeHtml(j.image_url)}" alt="${escapeHtml(j.title)}" loading="lazy">` : '';
   return `
    <article class="job" data-id="${j.id}" data-kind="${j.kind}" data-city="${escapeHtml(j.city)}">
     <button class="fav ${isFav ? 'active' : ''}" onclick="toggleFav(this)">${isFav ? '♥' : '♡'}</button>
-    <span class="tag">${tagClass}</span>
-    <h3>${escapeHtml(j.title)}</h3>
-    <div class="salary">${escapeHtml(j.salary)}</div>
-    <div class="info">
-     📍 ${escapeHtml(j.city)}<br>
-     👥 ${workersText}
-    </div>
-    ${desc}
-    <div style="margin-top:14px">
-     <a href="${telLink}" class="contact" style="text-decoration:none;display:inline-block">${t('contactBtn')}</a>
-     ${wa ? `<a href="${waLink}" target="_blank" rel="noopener" class="contact whatsapp" style="text-decoration:none;display:inline-block">${t('whatsappBtn')}</a>` : ''}
+    ${img}
+    <div class="job-body">
+     <span class="tag">${tagClass}</span>
+     <h3>${escapeHtml(j.title)}</h3>
+     <div class="salary">${escapeHtml(j.salary)}</div>
+     <div class="info">
+      📍 ${escapeHtml(j.city)}<br>
+      👥 ${workersText}
+     </div>
+     ${desc}
+     <div style="margin-top:14px">
+      <a href="${telLink}" class="contact" style="text-decoration:none;display:inline-block">${t('contactBtn')}</a>
+      ${wa ? `<a href="${waLink}" target="_blank" rel="noopener" class="contact whatsapp" style="text-decoration:none;display:inline-block">${t('whatsappBtn')}</a>` : ''}
+     </div>
     </div>
    </article>
   `;
@@ -1123,6 +995,53 @@ function renderJobs(jobs){
 
 function escapeHtml(s){
  return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ===== PHOTO UPLOAD ===== */
+function onPhotoSelected(event){
+ const file = event.target.files && event.target.files[0];
+ if(!file) return;
+ if(!file.type.startsWith('image/')){ alert(t('photoError')); return; }
+ if(file.size > 5 * 1024 * 1024){ alert('Сурет 5 MB-тан үлкен'); return; }
+ const reader = new FileReader();
+ reader.onload = async (e)=>{
+  const dataUrl = e.target.result;
+  // preview
+  document.getElementById('photoPreviewImg').src = dataUrl;
+  document.getElementById('photoPreview').style.display = 'block';
+  // upload
+  uploadingPhoto = true;
+  const puText = document.querySelector('.photo-upload .pu-text');
+  const oldText = puText.textContent;
+  puText.textContent = t('photoUploading');
+  try {
+   const res = await fetch('/api/upload', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ image: dataUrl })
+   });
+   const data = await res.json();
+   if(data.url){
+    document.getElementById('jobImageUrl').value = data.url;
+    document.getElementById('photoPreviewImg').src = data.url;
+   } else {
+    alert(t('photoError'));
+    removePhoto();
+   }
+  } catch(err){
+   alert(t('photoError'));
+   removePhoto();
+  }
+  uploadingPhoto = false;
+  puText.textContent = oldText;
+ };
+ reader.readAsDataURL(file);
+}
+
+function removePhoto(){
+ document.getElementById('jobPhotoInput').value = '';
+ document.getElementById('jobImageUrl').value = '';
+ document.getElementById('photoPreview').style.display = 'none';
+ document.getElementById('photoPreviewImg').src = '';
 }
 
 /* ===== ADD / EDIT JOB ===== */
@@ -1145,6 +1064,7 @@ function addJob(){
  document.getElementById('jobWhatsapp').value='';
  document.getElementById('jobDesc').value='';
  document.getElementById('jobError').classList.remove('show');
+ removePhoto();
 }
 
 async function editJob(id){
@@ -1169,6 +1089,13 @@ async function editJob(id){
   document.getElementById('jobPhone').value = j.contact_phone || '';
   document.getElementById('jobWhatsapp').value = j.contact_whatsapp || '';
   document.getElementById('jobDesc').value = j.description || '';
+  document.getElementById('jobImageUrl').value = j.image_url || '';
+  if (j.image_url) {
+   document.getElementById('photoPreviewImg').src = j.image_url;
+   document.getElementById('photoPreview').style.display = 'block';
+  } else {
+   document.getElementById('photoPreview').style.display = 'none';
+  }
   document.getElementById('jobError').classList.remove('show');
   document.getElementById('jobModal').classList.add('open');
   document.body.style.overflow='hidden';
@@ -1182,6 +1109,7 @@ function closeJobModal(){
 }
 
 async function submitJob(){
+ if (uploadingPhoto) { alert(t('photoUploading')); return; }
  const title = document.getElementById('jobTitle').value.trim();
  const kind = document.getElementById('jobKind').value;
  const city = document.getElementById('jobCity').value;
@@ -1190,6 +1118,7 @@ async function submitJob(){
  const phone = document.getElementById('jobPhone').value.trim();
  const whatsapp = document.getElementById('jobWhatsapp').value.trim();
  const desc = document.getElementById('jobDesc').value.trim();
+ const image_url = document.getElementById('jobImageUrl').value.trim();
  const errEl = document.getElementById('jobError');
  errEl.classList.remove('show');
  if (!title || title.length < 3) { errEl.textContent = t('errJobTitle'); errEl.classList.add('show'); return; }
@@ -1209,7 +1138,8 @@ async function submitJob(){
    title, description: desc, kind, city, salary,
    workers_needed: workers, contact_phone: phone,
    contact_whatsapp: whatsapp || phone,
-   employer_phone: user ? user.phone : null
+   employer_phone: user ? user.phone : null,
+   image_url: image_url || null
   };
   if (isEdit) body.id = editingJobId;
   const res = await fetch('/api/jobs', {
